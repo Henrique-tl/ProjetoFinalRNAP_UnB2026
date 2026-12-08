@@ -1,0 +1,1727 @@
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /home/henrique/.netrc.
+wandb: Currently logged in as: henrytl216 (henrytl216-unb) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run vnxtsc7t
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/henrique/Documents/RLAF-main/RLAF-main/wandb/run-20261203_174853-vnxtsc7t
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run GNN_Glucose_3SAT_red2
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/henrytl216-unb/RLAF
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/henrytl216-unb/RLAF/runs/vnxtsc7t
+/home/henrique/Documents/RLAF-main/RLAF-main/src/model/model.py:113: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(ckpt_path)
+method: grpo
+model_name: GNN_Glucose_3SAT_red2
+model_dir: runs/GNN_Glucose_3SAT_red2
+from_checkpoint: runs/GNN_Glucose_3SAT_red/best.pt
+val_interval: 5
+ckpt_interval: 10
+training:
+  iterations: 150
+  cnf_per_iter: 60
+  steps_per_iter: 30
+  clip_ratio: 0.2
+  beta: 1.0
+  kl_penalty: 0.1
+  target_stat: decisions
+  num_samples: 20
+  use_amp: false
+dataset:
+  train_path: data/training/3sat/*/*.cnf
+  val_path: data/validation/3sat/*/*.cnf
+solver:
+  solver: glucose
+  num_workers: 8
+  params:
+    cpu-lim: 60
+    rnd-freq: 0.0
+    K: 0.1
+model:
+  channels: 256
+  num_layers: 10
+  aggr:
+  - mean
+  feature_encoder: mlp
+  dropout: 0.0
+scale_sigma: 0.1
+loader:
+  batch_size: 20
+  num_workers: 0
+optim:
+  lr: 5.0e-05
+  weight_decay: 0.0
+wandb:
+  project: RLAF
+  name: GNN_Glucose_3SAT_red2
+work_dir: /home/henrique/Documents/RLAF-main/RLAF-main
+data_dir: data
+seed: 1
+
+Loading DIMACS files from 'data/training/3sat/*/*.cnf':   0%|          | 0/20000 [00:00<?, ?it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   0%|          | 15/20000 [00:00<02:34, 129.17it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   1%|          | 112/20000 [00:00<00:33, 591.09it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   1%|          | 175/20000 [00:00<00:39, 507.56it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   1%|▏         | 293/20000 [00:00<00:35, 550.97it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   2%|▏         | 413/20000 [00:00<00:27, 724.61it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   2%|▏         | 492/20000 [00:00<00:32, 607.12it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   3%|▎         | 610/20000 [00:00<00:26, 745.71it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   4%|▎         | 703/20000 [00:01<00:30, 627.41it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   4%|▍         | 820/20000 [00:01<00:25, 749.88it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   5%|▍         | 930/20000 [00:01<00:22, 834.60it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   5%|▌         | 1024/20000 [00:01<00:28, 655.26it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   6%|▌         | 1144/20000 [00:01<00:24, 773.70it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   6%|▋         | 1263/20000 [00:01<00:21, 872.06it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   7%|▋         | 1362/20000 [00:02<00:28, 654.04it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   7%|▋         | 1477/20000 [00:02<00:24, 756.36it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   8%|▊         | 1592/20000 [00:02<00:21, 846.04it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   9%|▊         | 1706/20000 [00:02<00:19, 916.86it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':   9%|▉         | 1809/20000 [00:02<00:28, 648.08it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  10%|▉         | 1922/20000 [00:02<00:24, 745.33it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  10%|█         | 2039/20000 [00:02<00:21, 840.67it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  11%|█         | 2154/20000 [00:02<00:19, 915.72it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  11%|█▏        | 2269/20000 [00:02<00:18, 975.71it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  12%|█▏        | 2377/20000 [00:03<00:27, 639.26it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  12%|█▏        | 2498/20000 [00:03<00:23, 751.08it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  13%|█▎        | 2617/20000 [00:03<00:20, 846.14it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  14%|█▎        | 2734/20000 [00:03<00:18, 922.66it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  14%|█▍        | 2853/20000 [00:03<00:17, 989.34it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  15%|█▍        | 2968/20000 [00:03<00:16, 1031.14it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  15%|█▌        | 3080/20000 [00:04<00:27, 622.66it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  16%|█▌        | 3198/20000 [00:04<00:23, 727.45it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  17%|█▋        | 3312/20000 [00:04<00:20, 814.20it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  17%|█▋        | 3429/20000 [00:04<00:18, 895.94it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  18%|█▊        | 3544/20000 [00:04<00:17, 958.47it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  18%|█▊        | 3661/20000 [00:04<00:16, 1013.91it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  19%|█▉        | 3783/20000 [00:04<00:15, 1069.50it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  20%|█▉        | 3905/20000 [00:04<00:14, 1111.30it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  20%|██        | 4022/20000 [00:05<00:26, 598.51it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  21%|██        | 4138/20000 [00:05<00:22, 697.95it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  21%|██▏       | 4256/20000 [00:05<00:19, 795.32it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  22%|██▏       | 4369/20000 [00:05<00:17, 869.67it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  22%|██▏       | 4485/20000 [00:05<00:16, 938.82it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  23%|██▎       | 4606/20000 [00:05<00:15, 1007.33it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  24%|██▎       | 4723/20000 [00:05<00:14, 1049.08it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  24%|██▍       | 4845/20000 [00:05<00:13, 1094.57it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  25%|██▍       | 4962/20000 [00:06<00:13, 1113.25it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  25%|██▌       | 5078/20000 [00:06<00:27, 539.73it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  26%|██▌       | 5197/20000 [00:06<00:22, 646.13it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  27%|██▋       | 5317/20000 [00:06<00:19, 751.02it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  27%|██▋       | 5432/20000 [00:06<00:17, 835.82it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  28%|██▊       | 5550/20000 [00:06<00:15, 916.08it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  28%|██▊       | 5669/20000 [00:07<00:14, 983.55it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  29%|██▉       | 5783/20000 [00:07<00:13, 1024.05it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  29%|██▉       | 5898/20000 [00:07<00:13, 1057.78it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  30%|███       | 6012/20000 [00:07<00:13, 1072.71it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  31%|███       | 6125/20000 [00:07<00:12, 1087.87it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  31%|███       | 6245/20000 [00:07<00:12, 1117.09it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  32%|███▏      | 6360/20000 [00:07<00:12, 1125.77it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  32%|███▏      | 6475/20000 [00:08<00:27, 485.69it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  33%|███▎      | 6598/20000 [00:08<00:22, 599.12it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  34%|███▎      | 6713/20000 [00:08<00:19, 697.55it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  34%|███▍      | 6831/20000 [00:08<00:16, 795.03it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  35%|███▍      | 6946/20000 [00:08<00:14, 874.11it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  35%|███▌      | 7061/20000 [00:08<00:13, 940.92it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  36%|███▌      | 7179/20000 [00:08<00:12, 1001.59it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  36%|███▋      | 7292/20000 [00:08<00:12, 1035.18it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  37%|███▋      | 7409/20000 [00:09<00:11, 1070.91it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  38%|███▊      | 7528/20000 [00:09<00:11, 1102.39it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  38%|███▊      | 7646/20000 [00:09<00:11, 1122.84it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  39%|███▉      | 7762/20000 [00:09<00:10, 1128.09it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  39%|███▉      | 7880/20000 [00:09<00:10, 1142.22it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  40%|███▉      | 7998/20000 [00:09<00:10, 1152.81it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  41%|████      | 8115/20000 [00:10<00:27, 438.00it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  41%|████      | 8230/20000 [00:10<00:21, 536.04it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  42%|████▏     | 8348/20000 [00:10<00:18, 641.40it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  42%|████▏     | 8464/20000 [00:10<00:15, 739.30it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  43%|████▎     | 8581/20000 [00:10<00:13, 830.13it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  43%|████▎     | 8696/20000 [00:10<00:12, 904.29it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  44%|████▍     | 8813/20000 [00:10<00:11, 968.66it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  45%|████▍     | 8928/20000 [00:10<00:10, 1015.89it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  45%|████▌     | 9044/20000 [00:10<00:10, 1054.64it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  46%|████▌     | 9159/20000 [00:11<00:10, 1079.97it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  46%|████▋     | 9274/20000 [00:11<00:09, 1095.17it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  47%|████▋     | 9391/20000 [00:11<00:09, 1115.78it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  48%|████▊     | 9512/20000 [00:11<00:09, 1142.50it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  48%|████▊     | 9629/20000 [00:11<00:09, 1142.99it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  49%|████▊     | 9748/20000 [00:11<00:08, 1151.77it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  49%|████▉     | 9865/20000 [00:11<00:08, 1149.53it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  50%|████▉     | 9983/20000 [00:11<00:08, 1157.61it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  50%|█████     | 10100/20000 [00:11<00:09, 1031.88it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  51%|█████     | 10207/20000 [00:12<00:09, 1030.92it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  52%|█████▏    | 10313/20000 [00:12<00:26, 360.26it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  52%|█████▏    | 10415/20000 [00:12<00:21, 440.10it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  53%|█████▎    | 10525/20000 [00:13<00:17, 536.76it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  53%|█████▎    | 10632/20000 [00:13<00:14, 628.87it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  54%|█████▎    | 10738/20000 [00:13<00:12, 713.99it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  54%|█████▍    | 10840/20000 [00:13<00:11, 781.61it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  55%|█████▍    | 10945/20000 [00:13<00:10, 844.95it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  55%|█████▌    | 11053/20000 [00:13<00:09, 903.53it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  56%|█████▌    | 11160/20000 [00:13<00:09, 947.59it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  56%|█████▋    | 11271/20000 [00:13<00:08, 991.32it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  57%|█████▋    | 11378/20000 [00:13<00:08, 1013.31it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  57%|█████▋    | 11486/20000 [00:13<00:08, 1031.35it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  58%|█████▊    | 11593/20000 [00:14<00:08, 1034.87it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  58%|█████▊    | 11700/20000 [00:14<00:08, 1030.03it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  59%|█████▉    | 11808/20000 [00:14<00:07, 1043.03it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  60%|█████▉    | 11914/20000 [00:14<00:07, 1045.61it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  60%|██████    | 12020/20000 [00:14<00:07, 1043.09it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  61%|██████    | 12128/20000 [00:14<00:07, 1052.01it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  61%|██████    | 12236/20000 [00:14<00:07, 1058.39it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  62%|██████▏   | 12344/20000 [00:14<00:07, 1062.70it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  62%|██████▏   | 12451/20000 [00:14<00:07, 1052.21it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  63%|██████▎   | 12560/20000 [00:14<00:07, 1060.25it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  63%|██████▎   | 12667/20000 [00:15<00:06, 1061.09it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  64%|██████▍   | 12776/20000 [00:15<00:06, 1067.26it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  64%|██████▍   | 12883/20000 [00:15<00:06, 1066.13it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  65%|██████▍   | 12990/20000 [00:16<00:22, 307.62it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  65%|██████▌   | 13095/20000 [00:16<00:17, 388.57it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  66%|██████▌   | 13200/20000 [00:16<00:14, 477.64it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  67%|██████▋   | 13306/20000 [00:16<00:11, 571.67it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  67%|██████▋   | 13414/20000 [00:16<00:09, 665.82it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  68%|██████▊   | 13520/20000 [00:16<00:08, 748.27it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  68%|██████▊   | 13626/20000 [00:16<00:07, 818.55it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  69%|██████▊   | 13733/20000 [00:16<00:07, 879.18it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  69%|██████▉   | 13844/20000 [00:16<00:06, 937.58it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  70%|██████▉   | 13950/20000 [00:17<00:06, 968.25it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  70%|███████   | 14057/20000 [00:17<00:05, 994.06it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  71%|███████   | 14169/20000 [00:17<00:05, 1027.90it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  71%|███████▏  | 14281/20000 [00:17<00:05, 1054.07it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  72%|███████▏  | 14390/20000 [00:17<00:05, 1035.58it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  73%|███████▎  | 14503/20000 [00:17<00:05, 1060.77it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  73%|███████▎  | 14611/20000 [00:17<00:05, 1065.17it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  74%|███████▎  | 14719/20000 [00:17<00:04, 1067.22it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  74%|███████▍  | 14832/20000 [00:17<00:04, 1083.21it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  75%|███████▍  | 14946/20000 [00:17<00:04, 1097.86it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  75%|███████▌  | 15057/20000 [00:18<00:04, 1091.36it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  76%|███████▌  | 15172/20000 [00:18<00:04, 1105.88it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  76%|███████▋  | 15284/20000 [00:18<00:04, 1109.72it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  77%|███████▋  | 15396/20000 [00:18<00:04, 1108.45it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  78%|███████▊  | 15507/20000 [00:18<00:04, 1095.45it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  78%|███████▊  | 15618/20000 [00:18<00:03, 1098.20it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  79%|███████▊  | 15728/20000 [00:18<00:03, 1070.86it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  79%|███████▉  | 15845/20000 [00:18<00:03, 1098.87it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  80%|███████▉  | 15958/20000 [00:18<00:03, 1107.06it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  80%|████████  | 16072/20000 [00:19<00:03, 1115.22it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  81%|████████  | 16184/20000 [00:19<00:03, 1103.62it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  81%|████████▏ | 16295/20000 [00:20<00:14, 259.25it/s] Loading DIMACS files from 'data/training/3sat/*/*.cnf':  82%|████████▏ | 16404/20000 [00:20<00:10, 333.86it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  83%|████████▎ | 16515/20000 [00:20<00:08, 421.93it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  83%|████████▎ | 16627/20000 [00:20<00:06, 519.19it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  84%|████████▎ | 16737/20000 [00:20<00:05, 615.75it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  84%|████████▍ | 16843/20000 [00:20<00:04, 700.07it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  85%|████████▍ | 16951/20000 [00:20<00:03, 780.40it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  85%|████████▌ | 17067/20000 [00:21<00:03, 868.64it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  86%|████████▌ | 17178/20000 [00:21<00:03, 927.15it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  86%|████████▋ | 17289/20000 [00:21<00:02, 974.03it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  87%|████████▋ | 17399/20000 [00:21<00:02, 1003.77it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  88%|████████▊ | 17511/20000 [00:21<00:02, 1033.81it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  88%|████████▊ | 17623/20000 [00:21<00:02, 1054.41it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  89%|████████▊ | 17733/20000 [00:21<00:02, 1064.40it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  89%|████████▉ | 17843/20000 [00:21<00:02, 1066.29it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  90%|████████▉ | 17958/20000 [00:21<00:01, 1090.35it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  90%|█████████ | 18069/20000 [00:21<00:01, 1085.93it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  91%|█████████ | 18181/20000 [00:22<00:01, 1095.47it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  91%|█████████▏| 18295/20000 [00:22<00:01, 1106.32it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  92%|█████████▏| 18407/20000 [00:22<00:01, 1110.12it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  93%|█████████▎| 18521/20000 [00:22<00:01, 1116.49it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  93%|█████████▎| 18635/20000 [00:22<00:01, 1123.46it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  94%|█████████▎| 18748/20000 [00:22<00:01, 1101.25it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  94%|█████████▍| 18859/20000 [00:22<00:01, 1082.24it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  95%|█████████▍| 18970/20000 [00:22<00:00, 1090.31it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  95%|█████████▌| 19080/20000 [00:22<00:00, 1080.34it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  96%|█████████▌| 19189/20000 [00:22<00:00, 1070.53it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  97%|█████████▋| 19302/20000 [00:23<00:00, 1085.76it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  97%|█████████▋| 19413/20000 [00:23<00:00, 1090.72it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  98%|█████████▊| 19526/20000 [00:23<00:00, 1101.03it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  98%|█████████▊| 19637/20000 [00:23<00:00, 1088.21it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  99%|█████████▊| 19746/20000 [00:23<00:00, 1077.82it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf':  99%|█████████▉| 19854/20000 [00:23<00:00, 1076.88it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf': 100%|█████████▉| 19967/20000 [00:23<00:00, 1090.51it/s]Loading DIMACS files from 'data/training/3sat/*/*.cnf': 100%|██████████| 20000/20000 [00:23<00:00, 844.00it/s] 
+Converting CNFs to PyG:   0%|          | 0/20000 [00:00<?, ?it/s]Converting CNFs to PyG:   0%|          | 56/20000 [00:00<00:36, 550.15it/s]Converting CNFs to PyG:   1%|          | 116/20000 [00:00<00:34, 574.42it/s]Converting CNFs to PyG:   1%|          | 174/20000 [00:00<00:35, 554.74it/s]Converting CNFs to PyG:   1%|          | 230/20000 [00:00<00:36, 546.38it/s]Converting CNFs to PyG:   1%|▏         | 285/20000 [00:00<00:42, 463.17it/s]Converting CNFs to PyG:   2%|▏         | 339/20000 [00:00<00:40, 484.53it/s]Converting CNFs to PyG:   2%|▏         | 399/20000 [00:00<00:37, 516.73it/s]Converting CNFs to PyG:   2%|▏         | 453/20000 [00:00<00:37, 521.95it/s]Converting CNFs to PyG:   3%|▎         | 515/20000 [00:00<00:35, 549.93it/s]Converting CNFs to PyG:   3%|▎         | 575/20000 [00:01<00:34, 562.36it/s]Converting CNFs to PyG:   3%|▎         | 635/20000 [00:01<00:33, 571.22it/s]Converting CNFs to PyG:   3%|▎         | 693/20000 [00:01<00:34, 560.65it/s]Converting CNFs to PyG:   4%|▍         | 750/20000 [00:01<00:34, 561.31it/s]Converting CNFs to PyG:   4%|▍         | 812/20000 [00:01<00:33, 576.49it/s]Converting CNFs to PyG:   4%|▍         | 870/20000 [00:01<00:35, 533.33it/s]Converting CNFs to PyG:   5%|▍         | 931/20000 [00:01<00:34, 554.17it/s]Converting CNFs to PyG:   5%|▍         | 991/20000 [00:01<00:33, 565.11it/s]Converting CNFs to PyG:   5%|▌         | 1049/20000 [00:01<00:35, 530.70it/s]Converting CNFs to PyG:   6%|▌         | 1103/20000 [00:02<00:35, 527.26it/s]Converting CNFs to PyG:   6%|▌         | 1157/20000 [00:02<00:36, 520.72it/s]Converting CNFs to PyG:   6%|▌         | 1210/20000 [00:02<00:37, 501.74it/s]Converting CNFs to PyG:   6%|▋         | 1261/20000 [00:02<00:39, 470.02it/s]Converting CNFs to PyG:   7%|▋         | 1309/20000 [00:02<00:40, 459.81it/s]Converting CNFs to PyG:   7%|▋         | 1356/20000 [00:02<00:50, 370.89it/s]Converting CNFs to PyG:   7%|▋         | 1399/20000 [00:02<00:48, 384.44it/s]Converting CNFs to PyG:   7%|▋         | 1440/20000 [00:02<00:47, 389.50it/s]Converting CNFs to PyG:   7%|▋         | 1481/20000 [00:03<00:51, 359.82it/s]Converting CNFs to PyG:   8%|▊         | 1524/20000 [00:03<00:48, 377.33it/s]Converting CNFs to PyG:   8%|▊         | 1579/20000 [00:03<00:43, 421.80it/s]Converting CNFs to PyG:   8%|▊         | 1633/20000 [00:03<00:40, 453.18it/s]Converting CNFs to PyG:   8%|▊         | 1687/20000 [00:03<00:38, 477.60it/s]Converting CNFs to PyG:   9%|▊         | 1741/20000 [00:03<00:36, 494.20it/s]Converting CNFs to PyG:   9%|▉         | 1792/20000 [00:03<00:36, 496.25it/s]Converting CNFs to PyG:   9%|▉         | 1843/20000 [00:03<00:37, 481.35it/s]Converting CNFs to PyG:   9%|▉         | 1892/20000 [00:03<00:44, 404.33it/s]Converting CNFs to PyG:  10%|▉         | 1939/20000 [00:04<00:43, 418.60it/s]Converting CNFs to PyG:  10%|▉         | 1994/20000 [00:04<00:39, 452.11it/s]Converting CNFs to PyG:  10%|█         | 2044/20000 [00:04<00:38, 464.01it/s]Converting CNFs to PyG:  10%|█         | 2092/20000 [00:04<00:38, 465.79it/s]Converting CNFs to PyG:  11%|█         | 2140/20000 [00:04<00:38, 466.77it/s]Converting CNFs to PyG:  11%|█         | 2194/20000 [00:04<00:36, 485.99it/s]Converting CNFs to PyG:  11%|█▏        | 2251/20000 [00:04<00:34, 509.95it/s]Converting CNFs to PyG:  12%|█▏        | 2306/20000 [00:04<00:34, 517.64it/s]Converting CNFs to PyG:  12%|█▏        | 2362/20000 [00:04<00:33, 529.57it/s]Converting CNFs to PyG:  12%|█▏        | 2416/20000 [00:04<00:33, 530.43it/s]Converting CNFs to PyG:  12%|█▏        | 2470/20000 [00:05<00:33, 522.31it/s]Converting CNFs to PyG:  13%|█▎        | 2523/20000 [00:05<00:33, 518.11it/s]Converting CNFs to PyG:  13%|█▎        | 2579/20000 [00:05<00:32, 528.83it/s]Converting CNFs to PyG:  13%|█▎        | 2632/20000 [00:05<00:33, 526.18it/s]Converting CNFs to PyG:  13%|█▎        | 2685/20000 [00:05<00:35, 483.99it/s]Converting CNFs to PyG:  14%|█▎        | 2735/20000 [00:05<00:40, 426.27it/s]Converting CNFs to PyG:  14%|█▍        | 2780/20000 [00:05<00:39, 430.65it/s]Converting CNFs to PyG:  14%|█▍        | 2826/20000 [00:05<00:39, 437.72it/s]Converting CNFs to PyG:  14%|█▍        | 2882/20000 [00:05<00:36, 469.59it/s]Converting CNFs to PyG:  15%|█▍        | 2936/20000 [00:06<00:34, 488.20it/s]Converting CNFs to PyG:  15%|█▍        | 2993/20000 [00:06<00:33, 511.04it/s]Converting CNFs to PyG:  15%|█▌        | 3051/20000 [00:06<00:31, 530.19it/s]Converting CNFs to PyG:  16%|█▌        | 3105/20000 [00:06<00:35, 471.83it/s]Converting CNFs to PyG:  16%|█▌        | 3154/20000 [00:06<00:40, 419.74it/s]Converting CNFs to PyG:  16%|█▌        | 3198/20000 [00:06<00:40, 414.96it/s]Converting CNFs to PyG:  16%|█▌        | 3241/20000 [00:06<00:41, 408.10it/s]Converting CNFs to PyG:  16%|█▋        | 3288/20000 [00:06<00:39, 424.07it/s]Converting CNFs to PyG:  17%|█▋        | 3337/20000 [00:06<00:37, 441.37it/s]Converting CNFs to PyG:  17%|█▋        | 3382/20000 [00:07<00:37, 441.17it/s]Converting CNFs to PyG:  17%|█▋        | 3430/20000 [00:07<00:36, 451.30it/s]Converting CNFs to PyG:  17%|█▋        | 3481/20000 [00:07<00:35, 465.29it/s]Converting CNFs to PyG:  18%|█▊        | 3534/20000 [00:07<00:34, 481.87it/s]Converting CNFs to PyG:  18%|█▊        | 3594/20000 [00:07<00:31, 514.06it/s]Converting CNFs to PyG:  18%|█▊        | 3651/20000 [00:07<00:30, 529.41it/s]Converting CNFs to PyG:  19%|█▊        | 3705/20000 [00:07<00:33, 487.62it/s]Converting CNFs to PyG:  19%|█▉        | 3762/20000 [00:07<00:31, 509.92it/s]Converting CNFs to PyG:  19%|█▉        | 3818/20000 [00:07<00:30, 522.02it/s]Converting CNFs to PyG:  19%|█▉        | 3871/20000 [00:08<00:33, 480.39it/s]Converting CNFs to PyG:  20%|█▉        | 3920/20000 [00:08<00:34, 470.48it/s]Converting CNFs to PyG:  20%|█▉        | 3968/20000 [00:08<00:34, 460.18it/s]Converting CNFs to PyG:  20%|██        | 4017/20000 [00:08<00:34, 467.26it/s]Converting CNFs to PyG:  20%|██        | 4074/20000 [00:08<00:32, 496.18it/s]Converting CNFs to PyG:  21%|██        | 4130/20000 [00:08<00:30, 513.75it/s]Converting CNFs to PyG:  21%|██        | 4189/20000 [00:08<00:29, 535.94it/s]Converting CNFs to PyG:  21%|██        | 4243/20000 [00:08<00:34, 450.75it/s]Converting CNFs to PyG:  21%|██▏       | 4295/20000 [00:08<00:33, 466.94it/s]Converting CNFs to PyG:  22%|██▏       | 4344/20000 [00:09<00:34, 450.29it/s]Converting CNFs to PyG:  22%|██▏       | 4391/20000 [00:09<00:37, 416.60it/s]Converting CNFs to PyG:  22%|██▏       | 4438/20000 [00:09<00:36, 429.75it/s]Converting CNFs to PyG:  22%|██▏       | 4487/20000 [00:09<00:34, 444.75it/s]Converting CNFs to PyG:  23%|██▎       | 4542/20000 [00:09<00:32, 472.88it/s]Converting CNFs to PyG:  23%|██▎       | 4600/20000 [00:09<00:30, 503.14it/s]Converting CNFs to PyG:  23%|██▎       | 4657/20000 [00:09<00:29, 521.19it/s]Converting CNFs to PyG:  24%|██▎       | 4715/20000 [00:09<00:28, 537.47it/s]Converting CNFs to PyG:  24%|██▍       | 4773/20000 [00:09<00:27, 549.59it/s]Converting CNFs to PyG:  24%|██▍       | 4829/20000 [00:09<00:27, 548.81it/s]Converting CNFs to PyG:  24%|██▍       | 4886/20000 [00:10<00:27, 553.95it/s]Converting CNFs to PyG:  25%|██▍       | 4942/20000 [00:10<00:27, 549.31it/s]Converting CNFs to PyG:  25%|██▍       | 4998/20000 [00:10<00:28, 524.66it/s]Converting CNFs to PyG:  25%|██▌       | 5051/20000 [00:10<00:29, 508.80it/s]Converting CNFs to PyG:  26%|██▌       | 5109/20000 [00:10<00:28, 527.64it/s]Converting CNFs to PyG:  26%|██▌       | 5167/20000 [00:10<00:27, 542.08it/s]Converting CNFs to PyG:  26%|██▌       | 5222/20000 [00:10<00:27, 527.79it/s]Converting CNFs to PyG:  26%|██▋       | 5276/20000 [00:10<00:28, 516.89it/s]Converting CNFs to PyG:  27%|██▋       | 5330/20000 [00:10<00:28, 522.25it/s]Converting CNFs to PyG:  27%|██▋       | 5389/20000 [00:11<00:27, 539.14it/s]Converting CNFs to PyG:  27%|██▋       | 5446/20000 [00:11<00:26, 547.98it/s]Converting CNFs to PyG:  28%|██▊       | 5504/20000 [00:11<00:26, 557.17it/s]Converting CNFs to PyG:  28%|██▊       | 5560/20000 [00:11<00:28, 506.96it/s]Converting CNFs to PyG:  28%|██▊       | 5612/20000 [00:11<00:30, 472.31it/s]Converting CNFs to PyG:  28%|██▊       | 5665/20000 [00:11<00:29, 487.58it/s]Converting CNFs to PyG:  29%|██▊       | 5721/20000 [00:11<00:28, 506.47it/s]Converting CNFs to PyG:  29%|██▉       | 5773/20000 [00:11<00:27, 508.20it/s]Converting CNFs to PyG:  29%|██▉       | 5825/20000 [00:11<00:29, 472.78it/s]Converting CNFs to PyG:  29%|██▉       | 5874/20000 [00:12<00:32, 436.36it/s]Converting CNFs to PyG:  30%|██▉       | 5919/20000 [00:12<00:34, 403.79it/s]Converting CNFs to PyG:  30%|██▉       | 5965/20000 [00:12<00:33, 418.20it/s]Converting CNFs to PyG:  30%|███       | 6022/20000 [00:12<00:30, 457.29it/s]Converting CNFs to PyG:  30%|███       | 6078/20000 [00:12<00:28, 485.25it/s]Converting CNFs to PyG:  31%|███       | 6136/20000 [00:12<00:27, 510.33it/s]Converting CNFs to PyG:  31%|███       | 6192/20000 [00:12<00:26, 522.39it/s]Converting CNFs to PyG:  31%|███       | 6245/20000 [00:12<00:26, 524.32it/s]Converting CNFs to PyG:  31%|███▏      | 6298/20000 [00:12<00:26, 516.26it/s]Converting CNFs to PyG:  32%|███▏      | 6352/20000 [00:13<00:26, 522.14it/s]Converting CNFs to PyG:  32%|███▏      | 6408/20000 [00:13<00:25, 531.62it/s]Converting CNFs to PyG:  32%|███▏      | 6462/20000 [00:13<00:26, 518.20it/s]Converting CNFs to PyG:  33%|███▎      | 6518/20000 [00:13<00:25, 530.01it/s]Converting CNFs to PyG:  33%|███▎      | 6573/20000 [00:13<00:25, 532.36it/s]Converting CNFs to PyG:  33%|███▎      | 6627/20000 [00:13<00:28, 463.26it/s]Converting CNFs to PyG:  33%|███▎      | 6675/20000 [00:13<00:28, 465.94it/s]Converting CNFs to PyG:  34%|███▎      | 6726/20000 [00:13<00:27, 476.67it/s]Converting CNFs to PyG:  34%|███▍      | 6776/20000 [00:13<00:27, 482.06it/s]Converting CNFs to PyG:  34%|███▍      | 6825/20000 [00:13<00:28, 460.04it/s]Converting CNFs to PyG:  34%|███▍      | 6873/20000 [00:14<00:28, 465.23it/s]Converting CNFs to PyG:  35%|███▍      | 6920/20000 [00:14<00:29, 449.16it/s]Converting CNFs to PyG:  35%|███▍      | 6966/20000 [00:14<00:28, 451.96it/s]Converting CNFs to PyG:  35%|███▌      | 7012/20000 [00:14<00:28, 453.18it/s]Converting CNFs to PyG:  35%|███▌      | 7058/20000 [00:14<00:29, 440.15it/s]Converting CNFs to PyG:  36%|███▌      | 7103/20000 [00:14<00:29, 439.16it/s]Converting CNFs to PyG:  36%|███▌      | 7148/20000 [00:14<00:30, 414.58it/s]Converting CNFs to PyG:  36%|███▌      | 7190/20000 [00:14<00:32, 389.88it/s]Converting CNFs to PyG:  36%|███▌      | 7232/20000 [00:14<00:32, 397.75it/s]Converting CNFs to PyG:  36%|███▋      | 7285/20000 [00:15<00:29, 433.45it/s]Converting CNFs to PyG:  37%|███▋      | 7329/20000 [00:15<00:36, 344.46it/s]Converting CNFs to PyG:  37%|███▋      | 7367/20000 [00:15<00:40, 313.95it/s]Converting CNFs to PyG:  37%|███▋      | 7418/20000 [00:15<00:34, 359.90it/s]Converting CNFs to PyG:  37%|███▋      | 7468/20000 [00:15<00:31, 394.34it/s]Converting CNFs to PyG:  38%|███▊      | 7511/20000 [00:15<00:31, 401.59it/s]Converting CNFs to PyG:  38%|███▊      | 7558/20000 [00:15<00:29, 418.93it/s]Converting CNFs to PyG:  38%|███▊      | 7613/20000 [00:15<00:27, 453.57it/s]Converting CNFs to PyG:  38%|███▊      | 7660/20000 [00:16<00:27, 451.71it/s]Converting CNFs to PyG:  39%|███▊      | 7716/20000 [00:16<00:25, 480.70it/s]Converting CNFs to PyG:  39%|███▉      | 7770/20000 [00:16<00:24, 497.12it/s]Converting CNFs to PyG:  39%|███▉      | 7826/20000 [00:16<00:23, 513.32it/s]Converting CNFs to PyG:  39%|███▉      | 7880/20000 [00:16<00:23, 520.69it/s]Converting CNFs to PyG:  40%|███▉      | 7936/20000 [00:16<00:22, 529.67it/s]Converting CNFs to PyG:  40%|███▉      | 7990/20000 [00:16<00:22, 529.24it/s]Converting CNFs to PyG:  40%|████      | 8044/20000 [00:16<00:22, 531.99it/s]Converting CNFs to PyG:  40%|████      | 8098/20000 [00:16<00:22, 533.00it/s]Converting CNFs to PyG:  41%|████      | 8153/20000 [00:16<00:22, 535.94it/s]Converting CNFs to PyG:  41%|████      | 8207/20000 [00:17<00:22, 535.49it/s]Converting CNFs to PyG:  41%|████▏     | 8261/20000 [00:17<00:21, 536.01it/s]Converting CNFs to PyG:  42%|████▏     | 8315/20000 [00:17<00:21, 532.74it/s]Converting CNFs to PyG:  42%|████▏     | 8370/20000 [00:17<00:21, 537.86it/s]Converting CNFs to PyG:  42%|████▏     | 8424/20000 [00:17<00:21, 537.92it/s]Converting CNFs to PyG:  42%|████▏     | 8480/20000 [00:17<00:21, 542.22it/s]Converting CNFs to PyG:  43%|████▎     | 8535/20000 [00:17<00:21, 542.30it/s]Converting CNFs to PyG:  43%|████▎     | 8591/20000 [00:17<00:20, 546.09it/s]Converting CNFs to PyG:  43%|████▎     | 8646/20000 [00:17<00:20, 541.49it/s]Converting CNFs to PyG:  44%|████▎     | 8701/20000 [00:17<00:20, 540.83it/s]Converting CNFs to PyG:  44%|████▍     | 8756/20000 [00:18<00:20, 537.31it/s]Converting CNFs to PyG:  44%|████▍     | 8810/20000 [00:18<00:20, 537.41it/s]Converting CNFs to PyG:  44%|████▍     | 8864/20000 [00:18<00:20, 532.95it/s]Converting CNFs to PyG:  45%|████▍     | 8918/20000 [00:18<00:20, 534.77it/s]Converting CNFs to PyG:  45%|████▍     | 8972/20000 [00:18<00:20, 533.21it/s]Converting CNFs to PyG:  45%|████▌     | 9027/20000 [00:18<00:20, 535.71it/s]Converting CNFs to PyG:  45%|████▌     | 9081/20000 [00:18<00:20, 534.10it/s]Converting CNFs to PyG:  46%|████▌     | 9135/20000 [00:18<00:20, 533.80it/s]Converting CNFs to PyG:  46%|████▌     | 9189/20000 [00:18<00:20, 532.21it/s]Converting CNFs to PyG:  46%|████▌     | 9243/20000 [00:18<00:20, 515.47it/s]Converting CNFs to PyG:  46%|████▋     | 9296/20000 [00:19<00:20, 517.36it/s]Converting CNFs to PyG:  47%|████▋     | 9350/20000 [00:19<00:20, 523.15it/s]Converting CNFs to PyG:  47%|████▋     | 9403/20000 [00:19<00:20, 524.09it/s]Converting CNFs to PyG:  47%|████▋     | 9457/20000 [00:19<00:19, 528.52it/s]Converting CNFs to PyG:  48%|████▊     | 9510/20000 [00:19<00:19, 528.46it/s]Converting CNFs to PyG:  48%|████▊     | 9565/20000 [00:19<00:19, 533.56it/s]Converting CNFs to PyG:  48%|████▊     | 9619/20000 [00:19<00:19, 533.19it/s]Converting CNFs to PyG:  48%|████▊     | 9673/20000 [00:19<00:19, 533.03it/s]Converting CNFs to PyG:  49%|████▊     | 9727/20000 [00:19<00:19, 530.37it/s]Converting CNFs to PyG:  49%|████▉     | 9781/20000 [00:19<00:19, 532.94it/s]Converting CNFs to PyG:  49%|████▉     | 9835/20000 [00:20<00:20, 502.33it/s]Converting CNFs to PyG:  49%|████▉     | 9888/20000 [00:20<00:19, 508.95it/s]Converting CNFs to PyG:  50%|████▉     | 9943/20000 [00:20<00:19, 518.54it/s]Converting CNFs to PyG:  50%|████▉     | 9996/20000 [00:20<00:19, 520.73it/s]Converting CNFs to PyG:  50%|█████     | 10051/20000 [00:20<00:18, 527.36it/s]Converting CNFs to PyG:  51%|█████     | 10104/20000 [00:20<00:18, 527.83it/s]Converting CNFs to PyG:  51%|█████     | 10157/20000 [00:20<00:19, 514.29it/s]Converting CNFs to PyG:  51%|█████     | 10209/20000 [00:20<00:19, 501.84it/s]Converting CNFs to PyG:  51%|█████▏    | 10263/20000 [00:20<00:19, 511.20it/s]Converting CNFs to PyG:  52%|█████▏    | 10316/20000 [00:21<00:18, 515.70it/s]Converting CNFs to PyG:  52%|█████▏    | 10368/20000 [00:21<00:19, 504.49it/s]Converting CNFs to PyG:  52%|█████▏    | 10421/20000 [00:21<00:18, 510.48it/s]Converting CNFs to PyG:  52%|█████▏    | 10476/20000 [00:21<00:18, 520.12it/s]Converting CNFs to PyG:  53%|█████▎    | 10529/20000 [00:21<00:18, 521.43it/s]Converting CNFs to PyG:  53%|█████▎    | 10585/20000 [00:21<00:17, 530.34it/s]Converting CNFs to PyG:  53%|█████▎    | 10639/20000 [00:21<00:17, 532.59it/s]Converting CNFs to PyG:  53%|█████▎    | 10693/20000 [00:21<00:17, 528.89it/s]Converting CNFs to PyG:  54%|█████▎    | 10747/20000 [00:21<00:17, 531.14it/s]Converting CNFs to PyG:  54%|█████▍    | 10801/20000 [00:21<00:17, 520.62it/s]Converting CNFs to PyG:  54%|█████▍    | 10854/20000 [00:22<00:17, 509.61it/s]Converting CNFs to PyG:  55%|█████▍    | 10907/20000 [00:22<00:17, 515.04it/s]Converting CNFs to PyG:  55%|█████▍    | 10962/20000 [00:22<00:17, 522.88it/s]Converting CNFs to PyG:  55%|█████▌    | 11017/20000 [00:22<00:16, 529.00it/s]Converting CNFs to PyG:  55%|█████▌    | 11071/20000 [00:22<00:16, 532.05it/s]Converting CNFs to PyG:  56%|█████▌    | 11125/20000 [00:22<00:16, 532.25it/s]Converting CNFs to PyG:  56%|█████▌    | 11181/20000 [00:22<00:16, 538.92it/s]Converting CNFs to PyG:  56%|█████▌    | 11235/20000 [00:22<00:16, 536.40it/s]Converting CNFs to PyG:  56%|█████▋    | 11289/20000 [00:22<00:16, 536.97it/s]Converting CNFs to PyG:  57%|█████▋    | 11344/20000 [00:22<00:16, 539.06it/s]Converting CNFs to PyG:  57%|█████▋    | 11399/20000 [00:23<00:15, 539.56it/s]Converting CNFs to PyG:  57%|█████▋    | 11453/20000 [00:23<00:15, 539.56it/s]Converting CNFs to PyG:  58%|█████▊    | 11509/20000 [00:23<00:15, 544.44it/s]Converting CNFs to PyG:  58%|█████▊    | 11564/20000 [00:23<00:15, 544.70it/s]Converting CNFs to PyG:  58%|█████▊    | 11619/20000 [00:23<00:15, 545.34it/s]Converting CNFs to PyG:  58%|█████▊    | 11674/20000 [00:23<00:15, 543.77it/s]Converting CNFs to PyG:  59%|█████▊    | 11730/20000 [00:23<00:15, 546.15it/s]Converting CNFs to PyG:  59%|█████▉    | 11785/20000 [00:23<00:15, 529.84it/s]Converting CNFs to PyG:  59%|█████▉    | 11839/20000 [00:23<00:15, 532.51it/s]Converting CNFs to PyG:  59%|█████▉    | 11893/20000 [00:24<00:15, 534.01it/s]Converting CNFs to PyG:  60%|█████▉    | 11947/20000 [00:24<00:15, 520.74it/s]Converting CNFs to PyG:  60%|██████    | 12000/20000 [00:24<00:15, 522.09it/s]Converting CNFs to PyG:  60%|██████    | 12054/20000 [00:24<00:15, 527.13it/s]Converting CNFs to PyG:  61%|██████    | 12108/20000 [00:24<00:14, 529.53it/s]Converting CNFs to PyG:  61%|██████    | 12163/20000 [00:24<00:14, 534.52it/s]Converting CNFs to PyG:  61%|██████    | 12217/20000 [00:24<00:14, 535.76it/s]Converting CNFs to PyG:  61%|██████▏   | 12272/20000 [00:24<00:14, 539.59it/s]Converting CNFs to PyG:  62%|██████▏   | 12326/20000 [00:24<00:14, 532.29it/s]Converting CNFs to PyG:  62%|██████▏   | 12381/20000 [00:24<00:14, 536.20it/s]Converting CNFs to PyG:  62%|██████▏   | 12435/20000 [00:25<00:14, 520.04it/s]Converting CNFs to PyG:  62%|██████▏   | 12490/20000 [00:25<00:14, 526.97it/s]Converting CNFs to PyG:  63%|██████▎   | 12544/20000 [00:25<00:14, 528.38it/s]Converting CNFs to PyG:  63%|██████▎   | 12599/20000 [00:25<00:13, 532.59it/s]Converting CNFs to PyG:  63%|██████▎   | 12653/20000 [00:25<00:13, 532.30it/s]Converting CNFs to PyG:  64%|██████▎   | 12709/20000 [00:25<00:13, 538.61it/s]Converting CNFs to PyG:  64%|██████▍   | 12764/20000 [00:25<00:13, 539.76it/s]Converting CNFs to PyG:  64%|██████▍   | 12819/20000 [00:25<00:13, 539.84it/s]Converting CNFs to PyG:  64%|██████▍   | 12873/20000 [00:25<00:13, 529.95it/s]Converting CNFs to PyG:  65%|██████▍   | 12927/20000 [00:25<00:13, 532.24it/s]Converting CNFs to PyG:  65%|██████▍   | 12981/20000 [00:26<00:13, 517.44it/s]Converting CNFs to PyG:  65%|██████▌   | 13035/20000 [00:26<00:13, 523.95it/s]Converting CNFs to PyG:  65%|██████▌   | 13088/20000 [00:26<00:13, 525.70it/s]Converting CNFs to PyG:  66%|██████▌   | 13142/20000 [00:26<00:12, 529.47it/s]Converting CNFs to PyG:  66%|██████▌   | 13196/20000 [00:26<00:12, 528.23it/s]Converting CNFs to PyG:  66%|██████▋   | 13251/20000 [00:26<00:12, 531.79it/s]Converting CNFs to PyG:  67%|██████▋   | 13305/20000 [00:26<00:12, 532.37it/s]Converting CNFs to PyG:  67%|██████▋   | 13359/20000 [00:26<00:12, 527.86it/s]Converting CNFs to PyG:  67%|██████▋   | 13412/20000 [00:26<00:12, 527.86it/s]Converting CNFs to PyG:  67%|██████▋   | 13466/20000 [00:26<00:12, 530.28it/s]Converting CNFs to PyG:  68%|██████▊   | 13520/20000 [00:27<00:12, 529.93it/s]Converting CNFs to PyG:  68%|██████▊   | 13574/20000 [00:27<00:12, 532.41it/s]Converting CNFs to PyG:  68%|██████▊   | 13628/20000 [00:27<00:12, 529.98it/s]Converting CNFs to PyG:  68%|██████▊   | 13683/20000 [00:27<00:11, 533.17it/s]Converting CNFs to PyG:  69%|██████▊   | 13737/20000 [00:27<00:11, 532.96it/s]Converting CNFs to PyG:  69%|██████▉   | 13792/20000 [00:27<00:11, 537.38it/s]Converting CNFs to PyG:  69%|██████▉   | 13846/20000 [00:27<00:11, 535.90it/s]Converting CNFs to PyG:  70%|██████▉   | 13900/20000 [00:27<00:11, 536.62it/s]Converting CNFs to PyG:  70%|██████▉   | 13954/20000 [00:27<00:11, 531.23it/s]Converting CNFs to PyG:  70%|███████   | 14009/20000 [00:27<00:11, 534.07it/s]Converting CNFs to PyG:  70%|███████   | 14063/20000 [00:28<00:11, 517.81it/s]Converting CNFs to PyG:  71%|███████   | 14118/20000 [00:28<00:11, 524.91it/s]Converting CNFs to PyG:  71%|███████   | 14173/20000 [00:28<00:10, 530.34it/s]Converting CNFs to PyG:  71%|███████   | 14227/20000 [00:28<00:10, 532.04it/s]Converting CNFs to PyG:  71%|███████▏  | 14282/20000 [00:28<00:10, 535.87it/s]Converting CNFs to PyG:  72%|███████▏  | 14336/20000 [00:28<00:10, 532.52it/s]Converting CNFs to PyG:  72%|███████▏  | 14391/20000 [00:28<00:10, 535.85it/s]Converting CNFs to PyG:  72%|███████▏  | 14445/20000 [00:28<00:10, 532.34it/s]Converting CNFs to PyG:  72%|███████▎  | 14500/20000 [00:28<00:10, 535.20it/s]Converting CNFs to PyG:  73%|███████▎  | 14554/20000 [00:29<00:10, 531.09it/s]Converting CNFs to PyG:  73%|███████▎  | 14608/20000 [00:29<00:10, 532.86it/s]Converting CNFs to PyG:  73%|███████▎  | 14662/20000 [00:29<00:10, 510.28it/s]Converting CNFs to PyG:  74%|███████▎  | 14716/20000 [00:29<00:10, 517.15it/s]Converting CNFs to PyG:  74%|███████▍  | 14770/20000 [00:29<00:10, 521.80it/s]Converting CNFs to PyG:  74%|███████▍  | 14825/20000 [00:29<00:09, 528.00it/s]Converting CNFs to PyG:  74%|███████▍  | 14879/20000 [00:29<00:09, 531.16it/s]Converting CNFs to PyG:  75%|███████▍  | 14933/20000 [00:29<00:09, 533.51it/s]Converting CNFs to PyG:  75%|███████▍  | 14987/20000 [00:29<00:09, 528.79it/s]Converting CNFs to PyG:  75%|███████▌  | 15041/20000 [00:29<00:09, 531.10it/s]Converting CNFs to PyG:  75%|███████▌  | 15095/20000 [00:30<00:09, 529.24it/s]Converting CNFs to PyG:  76%|███████▌  | 15149/20000 [00:30<00:09, 529.97it/s]Converting CNFs to PyG:  76%|███████▌  | 15203/20000 [00:30<00:09, 527.75it/s]Converting CNFs to PyG:  76%|███████▋  | 15257/20000 [00:30<00:08, 531.24it/s]Converting CNFs to PyG:  77%|███████▋  | 15311/20000 [00:30<00:08, 527.97it/s]Converting CNFs to PyG:  77%|███████▋  | 15365/20000 [00:30<00:08, 530.08it/s]Converting CNFs to PyG:  77%|███████▋  | 15419/20000 [00:30<00:08, 527.21it/s]Converting CNFs to PyG:  77%|███████▋  | 15472/20000 [00:30<00:08, 525.06it/s]Converting CNFs to PyG:  78%|███████▊  | 15525/20000 [00:30<00:08, 524.45it/s]Converting CNFs to PyG:  78%|███████▊  | 15579/20000 [00:30<00:08, 528.41it/s]Converting CNFs to PyG:  78%|███████▊  | 15632/20000 [00:31<00:08, 519.60it/s]Converting CNFs to PyG:  78%|███████▊  | 15684/20000 [00:31<00:08, 512.91it/s]Converting CNFs to PyG:  79%|███████▊  | 15736/20000 [00:31<00:08, 513.00it/s]Converting CNFs to PyG:  79%|███████▉  | 15789/20000 [00:31<00:08, 517.95it/s]Converting CNFs to PyG:  79%|███████▉  | 15841/20000 [00:32<00:38, 108.17it/s]Converting CNFs to PyG:  79%|███████▉  | 15894/20000 [00:32<00:28, 142.33it/s]Converting CNFs to PyG:  80%|███████▉  | 15942/20000 [00:32<00:22, 177.13it/s]Converting CNFs to PyG:  80%|███████▉  | 15996/20000 [00:33<00:17, 223.46it/s]Converting CNFs to PyG:  80%|████████  | 16048/20000 [00:33<00:14, 269.16it/s]Converting CNFs to PyG:  81%|████████  | 16101/20000 [00:33<00:12, 316.17it/s]Converting CNFs to PyG:  81%|████████  | 16153/20000 [00:33<00:10, 357.77it/s]Converting CNFs to PyG:  81%|████████  | 16206/20000 [00:33<00:09, 396.54it/s]Converting CNFs to PyG:  81%|████████▏ | 16258/20000 [00:33<00:08, 425.86it/s]Converting CNFs to PyG:  82%|████████▏ | 16311/20000 [00:33<00:08, 452.25it/s]Converting CNFs to PyG:  82%|████████▏ | 16363/20000 [00:33<00:07, 469.25it/s]Converting CNFs to PyG:  82%|████████▏ | 16416/20000 [00:33<00:07, 484.32it/s]Converting CNFs to PyG:  82%|████████▏ | 16468/20000 [00:33<00:07, 491.52it/s]Converting CNFs to PyG:  83%|████████▎ | 16520/20000 [00:34<00:06, 499.12it/s]Converting CNFs to PyG:  83%|████████▎ | 16572/20000 [00:34<00:07, 485.66it/s]Converting CNFs to PyG:  83%|████████▎ | 16624/20000 [00:34<00:06, 493.86it/s]Converting CNFs to PyG:  83%|████████▎ | 16675/20000 [00:34<00:06, 497.24it/s]Converting CNFs to PyG:  84%|████████▎ | 16728/20000 [00:34<00:06, 504.32it/s]Converting CNFs to PyG:  84%|████████▍ | 16779/20000 [00:34<00:06, 505.69it/s]Converting CNFs to PyG:  84%|████████▍ | 16832/20000 [00:34<00:06, 510.69it/s]Converting CNFs to PyG:  84%|████████▍ | 16884/20000 [00:34<00:06, 508.92it/s]Converting CNFs to PyG:  85%|████████▍ | 16936/20000 [00:34<00:05, 511.77it/s]Converting CNFs to PyG:  85%|████████▍ | 16988/20000 [00:34<00:05, 510.71it/s]Converting CNFs to PyG:  85%|████████▌ | 17040/20000 [00:35<00:05, 512.11it/s]Converting CNFs to PyG:  85%|████████▌ | 17092/20000 [00:35<00:05, 510.15it/s]Converting CNFs to PyG:  86%|████████▌ | 17145/20000 [00:35<00:05, 514.05it/s]Converting CNFs to PyG:  86%|████████▌ | 17197/20000 [00:35<00:05, 512.69it/s]Converting CNFs to PyG:  86%|████████▋ | 17250/20000 [00:35<00:05, 516.07it/s]Converting CNFs to PyG:  87%|████████▋ | 17302/20000 [00:35<00:05, 514.07it/s]Converting CNFs to PyG:  87%|████████▋ | 17355/20000 [00:35<00:05, 516.67it/s]Converting CNFs to PyG:  87%|████████▋ | 17407/20000 [00:35<00:05, 514.95it/s]Converting CNFs to PyG:  87%|████████▋ | 17459/20000 [00:35<00:05, 507.22it/s]Converting CNFs to PyG:  88%|████████▊ | 17510/20000 [00:36<00:04, 506.98it/s]Converting CNFs to PyG:  88%|████████▊ | 17562/20000 [00:36<00:04, 508.78it/s]Converting CNFs to PyG:  88%|████████▊ | 17613/20000 [00:36<00:04, 507.96it/s]Converting CNFs to PyG:  88%|████████▊ | 17665/20000 [00:36<00:04, 510.47it/s]Converting CNFs to PyG:  89%|████████▊ | 17717/20000 [00:36<00:04, 511.82it/s]Converting CNFs to PyG:  89%|████████▉ | 17771/20000 [00:36<00:04, 518.38it/s]Converting CNFs to PyG:  89%|████████▉ | 17824/20000 [00:36<00:04, 519.47it/s]Converting CNFs to PyG:  89%|████████▉ | 17878/20000 [00:36<00:04, 523.96it/s]Converting CNFs to PyG:  90%|████████▉ | 17931/20000 [00:36<00:03, 520.96it/s]Converting CNFs to PyG:  90%|████████▉ | 17985/20000 [00:36<00:03, 524.42it/s]Converting CNFs to PyG:  90%|█████████ | 18038/20000 [00:37<00:03, 521.98it/s]Converting CNFs to PyG:  90%|█████████ | 18091/20000 [00:37<00:03, 512.80it/s]Converting CNFs to PyG:  91%|█████████ | 18143/20000 [00:37<00:03, 513.68it/s]Converting CNFs to PyG:  91%|█████████ | 18196/20000 [00:37<00:03, 518.26it/s]Converting CNFs to PyG:  91%|█████████ | 18248/20000 [00:37<00:03, 517.60it/s]Converting CNFs to PyG:  92%|█████████▏| 18302/20000 [00:37<00:03, 522.93it/s]Converting CNFs to PyG:  92%|█████████▏| 18355/20000 [00:37<00:03, 518.28it/s]Converting CNFs to PyG:  92%|█████████▏| 18408/20000 [00:37<00:03, 520.49it/s]Converting CNFs to PyG:  92%|█████████▏| 18461/20000 [00:37<00:02, 520.74it/s]Converting CNFs to PyG:  93%|█████████▎| 18514/20000 [00:37<00:02, 522.65it/s]Converting CNFs to PyG:  93%|█████████▎| 18567/20000 [00:38<00:02, 521.56it/s]Converting CNFs to PyG:  93%|█████████▎| 18620/20000 [00:38<00:02, 523.85it/s]Converting CNFs to PyG:  93%|█████████▎| 18673/20000 [00:38<00:02, 522.85it/s]Converting CNFs to PyG:  94%|█████████▎| 18726/20000 [00:38<00:02, 523.14it/s]Converting CNFs to PyG:  94%|█████████▍| 18779/20000 [00:38<00:02, 522.08it/s]Converting CNFs to PyG:  94%|█████████▍| 18833/20000 [00:38<00:02, 525.66it/s]Converting CNFs to PyG:  94%|█████████▍| 18886/20000 [00:38<00:02, 522.67it/s]Converting CNFs to PyG:  95%|█████████▍| 18940/20000 [00:38<00:02, 526.86it/s]Converting CNFs to PyG:  95%|█████████▍| 18993/20000 [00:38<00:01, 526.39it/s]Converting CNFs to PyG:  95%|█████████▌| 19047/20000 [00:38<00:01, 528.89it/s]Converting CNFs to PyG:  96%|█████████▌| 19100/20000 [00:39<00:01, 527.33it/s]Converting CNFs to PyG:  96%|█████████▌| 19154/20000 [00:39<00:01, 530.05it/s]Converting CNFs to PyG:  96%|█████████▌| 19208/20000 [00:39<00:01, 529.06it/s]Converting CNFs to PyG:  96%|█████████▋| 19262/20000 [00:39<00:01, 530.74it/s]Converting CNFs to PyG:  97%|█████████▋| 19316/20000 [00:39<00:01, 527.31it/s]Converting CNFs to PyG:  97%|█████████▋| 19371/20000 [00:39<00:01, 531.33it/s]Converting CNFs to PyG:  97%|█████████▋| 19425/20000 [00:39<00:01, 531.61it/s]Converting CNFs to PyG:  97%|█████████▋| 19479/20000 [00:39<00:00, 531.56it/s]Converting CNFs to PyG:  98%|█████████▊| 19533/20000 [00:39<00:00, 529.50it/s]Converting CNFs to PyG:  98%|█████████▊| 19588/20000 [00:39<00:00, 534.29it/s]Converting CNFs to PyG:  98%|█████████▊| 19642/20000 [00:40<00:00, 532.03it/s]Converting CNFs to PyG:  98%|█████████▊| 19696/20000 [00:40<00:00, 519.82it/s]Converting CNFs to PyG:  99%|█████████▊| 19749/20000 [00:40<00:00, 521.49it/s]Converting CNFs to PyG:  99%|█████████▉| 19803/20000 [00:40<00:00, 525.45it/s]Converting CNFs to PyG:  99%|█████████▉| 19856/20000 [00:40<00:00, 525.06it/s]Converting CNFs to PyG: 100%|█████████▉| 19910/20000 [00:40<00:00, 528.33it/s]Converting CNFs to PyG: 100%|█████████▉| 19963/20000 [00:40<00:00, 526.18it/s]Converting CNFs to PyG: 100%|██████████| 20000/20000 [00:40<00:00, 490.58it/s]
+Loading DIMACS files from 'data/validation/3sat/*/*.cnf':   0%|          | 0/200 [00:00<?, ?it/s]Loading DIMACS files from 'data/validation/3sat/*/*.cnf':  68%|██████▊   | 137/200 [00:00<00:00, 1363.92it/s]Loading DIMACS files from 'data/validation/3sat/*/*.cnf': 100%|██████████| 200/200 [00:00<00:00, 1369.53it/s]
+Converting CNFs to PyG:   0%|          | 0/200 [00:00<?, ?it/s]Converting CNFs to PyG:  27%|██▋       | 54/200 [00:00<00:00, 535.08it/s]Converting CNFs to PyG:  54%|█████▍    | 108/200 [00:00<00:00, 529.61it/s]Converting CNFs to PyG:  80%|████████  | 161/200 [00:00<00:00, 522.78it/s]Converting CNFs to PyG: 100%|██████████| 200/200 [00:00<00:00, 523.01it/s]
+Using device cuda:0
+Saving checkpoint at iteration 0
+ ----------------------- GRPO Iteration 0 ----------------------- 
+Solved 200 formulas in 11.76 seconds
+Solver metrics at iteration 0 (val): 
+val/decisions: 9145.58
+val/conflicts: 7971.93
+val/propagations: 295412.66
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 31.44 seconds
+Solver metrics at iteration 0 (train): 
+train/decisions: 10372.88
+train/conflicts: 9054.74
+train/propagations: 334490.32
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (7.20 seconds)
+Saving checkpoint at iteration 0
+ ----------------------- GRPO Iteration 1 ----------------------- 
+Solved 1200 formulas in 27.14 seconds
+Solver metrics at iteration 1 (train): 
+train/decisions: 9282.42
+train/conflicts: 8077.11
+train/propagations: 300301.56
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 2 ----------------------- 
+Solved 1200 formulas in 26.98 seconds
+Solver metrics at iteration 2 (train): 
+train/decisions: 9334.33
+train/conflicts: 8149.64
+train/propagations: 301399.99
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.83 seconds)
+ ----------------------- GRPO Iteration 3 ----------------------- 
+Solved 1200 formulas in 32.11 seconds
+Solver metrics at iteration 3 (train): 
+train/decisions: 10856.02
+train/conflicts: 9481.12
+train/propagations: 351396.66
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 4 ----------------------- 
+Solved 1200 formulas in 26.42 seconds
+Solver metrics at iteration 4 (train): 
+train/decisions: 9084.99
+train/conflicts: 7900.29
+train/propagations: 294673.25
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 5 ----------------------- 
+Solved 200 formulas in 4.60 seconds
+Solver metrics at iteration 5 (val): 
+val/decisions: 9349.93
+val/conflicts: 8155.86
+val/propagations: 302706.31
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 29.15 seconds
+Solver metrics at iteration 5 (train): 
+train/decisions: 9907.39
+train/conflicts: 8645.89
+train/propagations: 319616.40
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 6 ----------------------- 
+Solved 1200 formulas in 23.91 seconds
+Solver metrics at iteration 6 (train): 
+train/decisions: 8461.79
+train/conflicts: 7368.61
+train/propagations: 273664.97
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.87 seconds)
+ ----------------------- GRPO Iteration 7 ----------------------- 
+Solved 1200 formulas in 22.57 seconds
+Solver metrics at iteration 7 (train): 
+train/decisions: 7899.62
+train/conflicts: 6869.78
+train/propagations: 255618.72
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 8 ----------------------- 
+Solved 1200 formulas in 28.51 seconds
+Solver metrics at iteration 8 (train): 
+train/decisions: 9823.52
+train/conflicts: 8563.86
+train/propagations: 319115.91
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 9 ----------------------- 
+Solved 1200 formulas in 28.27 seconds
+Solver metrics at iteration 9 (train): 
+train/decisions: 9797.03
+train/conflicts: 8546.55
+train/propagations: 315653.55
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 10 ----------------------- 
+Solved 200 formulas in 4.51 seconds
+Solver metrics at iteration 10 (val): 
+val/decisions: 9244.14
+val/conflicts: 8060.18
+val/propagations: 299109.70
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 27.51 seconds
+Solver metrics at iteration 10 (train): 
+train/decisions: 9310.88
+train/conflicts: 8130.29
+train/propagations: 304500.58
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 10
+ ----------------------- GRPO Iteration 11 ----------------------- 
+Solved 1200 formulas in 26.71 seconds
+Solver metrics at iteration 11 (train): 
+train/decisions: 9051.29
+train/conflicts: 7879.57
+train/propagations: 293240.26
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 12 ----------------------- 
+Solved 1200 formulas in 26.14 seconds
+Solver metrics at iteration 12 (train): 
+train/decisions: 9276.41
+train/conflicts: 8082.95
+train/propagations: 301213.73
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 13 ----------------------- 
+Solved 1200 formulas in 30.03 seconds
+Solver metrics at iteration 13 (train): 
+train/decisions: 10285.73
+train/conflicts: 8994.54
+train/propagations: 333709.38
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 14 ----------------------- 
+Solved 1200 formulas in 27.45 seconds
+Solver metrics at iteration 14 (train): 
+train/decisions: 9254.21
+train/conflicts: 8061.42
+train/propagations: 299531.07
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 15 ----------------------- 
+Solved 200 formulas in 4.45 seconds
+Solver metrics at iteration 15 (val): 
+val/decisions: 9179.81
+val/conflicts: 8003.34
+val/propagations: 297104.29
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 24.79 seconds
+Solver metrics at iteration 15 (train): 
+train/decisions: 8546.56
+train/conflicts: 7452.65
+train/propagations: 278086.07
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 16 ----------------------- 
+Solved 1200 formulas in 25.77 seconds
+Solver metrics at iteration 16 (train): 
+train/decisions: 8886.74
+train/conflicts: 7735.27
+train/propagations: 286484.84
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 17 ----------------------- 
+Solved 1200 formulas in 23.34 seconds
+Solver metrics at iteration 17 (train): 
+train/decisions: 8315.21
+train/conflicts: 7249.44
+train/propagations: 270691.12
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 18 ----------------------- 
+Solved 1200 formulas in 28.30 seconds
+Solver metrics at iteration 18 (train): 
+train/decisions: 9878.12
+train/conflicts: 8599.59
+train/propagations: 319217.83
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 19 ----------------------- 
+Solved 1200 formulas in 29.45 seconds
+Solver metrics at iteration 19 (train): 
+train/decisions: 10021.64
+train/conflicts: 8745.97
+train/propagations: 323893.58
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 20 ----------------------- 
+Solved 200 formulas in 4.40 seconds
+Solver metrics at iteration 20 (val): 
+val/decisions: 8979.79
+val/conflicts: 7822.05
+val/propagations: 289940.35
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 24.68 seconds
+Solver metrics at iteration 20 (train): 
+train/decisions: 8378.56
+train/conflicts: 7292.76
+train/propagations: 269617.26
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.86 seconds)
+Saving checkpoint at iteration 20
+ ----------------------- GRPO Iteration 21 ----------------------- 
+Solved 1200 formulas in 29.56 seconds
+Solver metrics at iteration 21 (train): 
+train/decisions: 10009.85
+train/conflicts: 8723.16
+train/propagations: 323915.84
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 22 ----------------------- 
+Solved 1200 formulas in 28.30 seconds
+Solver metrics at iteration 22 (train): 
+train/decisions: 9780.08
+train/conflicts: 8518.38
+train/propagations: 316045.77
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 23 ----------------------- 
+Solved 1200 formulas in 24.47 seconds
+Solver metrics at iteration 23 (train): 
+train/decisions: 8239.93
+train/conflicts: 7178.77
+train/propagations: 265134.85
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 24 ----------------------- 
+Solved 1200 formulas in 27.77 seconds
+Solver metrics at iteration 24 (train): 
+train/decisions: 9510.30
+train/conflicts: 8295.35
+train/propagations: 309089.62
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 25 ----------------------- 
+Solved 200 formulas in 4.43 seconds
+Solver metrics at iteration 25 (val): 
+val/decisions: 9053.08
+val/conflicts: 7889.35
+val/propagations: 292561.52
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 27.51 seconds
+Solver metrics at iteration 25 (train): 
+train/decisions: 9457.64
+train/conflicts: 8241.06
+train/propagations: 306727.06
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 26 ----------------------- 
+Solved 1200 formulas in 28.56 seconds
+Solver metrics at iteration 26 (train): 
+train/decisions: 9947.00
+train/conflicts: 8646.73
+train/propagations: 320668.95
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 27 ----------------------- 
+Solved 1200 formulas in 28.31 seconds
+Solver metrics at iteration 27 (train): 
+train/decisions: 9345.89
+train/conflicts: 8143.72
+train/propagations: 301284.00
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 28 ----------------------- 
+Solved 1200 formulas in 29.08 seconds
+Solver metrics at iteration 28 (train): 
+train/decisions: 9626.38
+train/conflicts: 8387.71
+train/propagations: 310951.80
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 29 ----------------------- 
+Solved 1200 formulas in 32.10 seconds
+Solver metrics at iteration 29 (train): 
+train/decisions: 10611.34
+train/conflicts: 9256.82
+train/propagations: 343743.42
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 30 ----------------------- 
+Solved 200 formulas in 4.38 seconds
+Solver metrics at iteration 30 (val): 
+val/decisions: 8934.95
+val/conflicts: 7790.65
+val/propagations: 288707.41
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 28.35 seconds
+Solver metrics at iteration 30 (train): 
+train/decisions: 9538.86
+train/conflicts: 8323.28
+train/propagations: 309684.53
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+Saving checkpoint at iteration 30
+ ----------------------- GRPO Iteration 31 ----------------------- 
+Solved 1200 formulas in 31.14 seconds
+Solver metrics at iteration 31 (train): 
+train/decisions: 10798.54
+train/conflicts: 9425.76
+train/propagations: 347594.14
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 32 ----------------------- 
+Solved 1200 formulas in 27.41 seconds
+Solver metrics at iteration 32 (train): 
+train/decisions: 9559.79
+train/conflicts: 8355.42
+train/propagations: 309834.85
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 33 ----------------------- 
+Solved 1200 formulas in 23.37 seconds
+Solver metrics at iteration 33 (train): 
+train/decisions: 8142.86
+train/conflicts: 7100.12
+train/propagations: 264074.64
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 34 ----------------------- 
+Solved 1200 formulas in 26.04 seconds
+Solver metrics at iteration 34 (train): 
+train/decisions: 9123.61
+train/conflicts: 7949.44
+train/propagations: 294335.68
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 35 ----------------------- 
+Solved 200 formulas in 4.50 seconds
+Solver metrics at iteration 35 (val): 
+val/decisions: 9107.68
+val/conflicts: 7944.81
+val/propagations: 295054.46
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 29.07 seconds
+Solver metrics at iteration 35 (train): 
+train/decisions: 9844.90
+train/conflicts: 8585.95
+train/propagations: 318606.30
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 36 ----------------------- 
+Solved 1200 formulas in 24.23 seconds
+Solver metrics at iteration 36 (train): 
+train/decisions: 8403.58
+train/conflicts: 7320.24
+train/propagations: 271551.99
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 37 ----------------------- 
+Solved 1200 formulas in 29.05 seconds
+Solver metrics at iteration 37 (train): 
+train/decisions: 9720.55
+train/conflicts: 8500.29
+train/propagations: 315182.18
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 38 ----------------------- 
+Solved 1200 formulas in 25.86 seconds
+Solver metrics at iteration 38 (train): 
+train/decisions: 8944.82
+train/conflicts: 7798.95
+train/propagations: 289144.35
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 39 ----------------------- 
+Solved 1200 formulas in 25.50 seconds
+Solver metrics at iteration 39 (train): 
+train/decisions: 8571.04
+train/conflicts: 7458.05
+train/propagations: 278019.66
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 40 ----------------------- 
+Solved 200 formulas in 4.48 seconds
+Solver metrics at iteration 40 (val): 
+val/decisions: 8981.49
+val/conflicts: 7821.81
+val/propagations: 289959.39
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 29.89 seconds
+Solver metrics at iteration 40 (train): 
+train/decisions: 10077.99
+train/conflicts: 8792.54
+train/propagations: 325069.85
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 40
+ ----------------------- GRPO Iteration 41 ----------------------- 
+Solved 1200 formulas in 26.82 seconds
+Solver metrics at iteration 41 (train): 
+train/decisions: 9032.19
+train/conflicts: 7862.78
+train/propagations: 290768.27
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 42 ----------------------- 
+Solved 1200 formulas in 25.96 seconds
+Solver metrics at iteration 42 (train): 
+train/decisions: 8908.35
+train/conflicts: 7761.91
+train/propagations: 288893.17
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 43 ----------------------- 
+Solved 1200 formulas in 25.33 seconds
+Solver metrics at iteration 43 (train): 
+train/decisions: 8800.73
+train/conflicts: 7668.88
+train/propagations: 282374.56
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 44 ----------------------- 
+Solved 1200 formulas in 23.95 seconds
+Solver metrics at iteration 44 (train): 
+train/decisions: 8158.20
+train/conflicts: 7102.35
+train/propagations: 263802.32
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 45 ----------------------- 
+Solved 200 formulas in 4.42 seconds
+Solver metrics at iteration 45 (val): 
+val/decisions: 8914.66
+val/conflicts: 7775.91
+val/propagations: 288469.29
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 21.55 seconds
+Solver metrics at iteration 45 (train): 
+train/decisions: 7555.25
+train/conflicts: 6580.59
+train/propagations: 243880.27
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 46 ----------------------- 
+Solved 1200 formulas in 22.83 seconds
+Solver metrics at iteration 46 (train): 
+train/decisions: 8145.93
+train/conflicts: 7088.85
+train/propagations: 263073.74
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 47 ----------------------- 
+Solved 1200 formulas in 31.56 seconds
+Solver metrics at iteration 47 (train): 
+train/decisions: 10795.96
+train/conflicts: 9417.33
+train/propagations: 348869.13
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 48 ----------------------- 
+Solved 1200 formulas in 27.68 seconds
+Solver metrics at iteration 48 (train): 
+train/decisions: 9633.39
+train/conflicts: 8391.60
+train/propagations: 310340.22
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 49 ----------------------- 
+Solved 1200 formulas in 27.44 seconds
+Solver metrics at iteration 49 (train): 
+train/decisions: 9384.16
+train/conflicts: 8186.55
+train/propagations: 302568.62
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 50 ----------------------- 
+Solved 200 formulas in 4.31 seconds
+Solver metrics at iteration 50 (val): 
+val/decisions: 8784.60
+val/conflicts: 7657.73
+val/propagations: 283743.01
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 27.89 seconds
+Solver metrics at iteration 50 (train): 
+train/decisions: 9388.88
+train/conflicts: 8186.69
+train/propagations: 304844.11
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 50
+ ----------------------- GRPO Iteration 51 ----------------------- 
+Solved 1200 formulas in 26.30 seconds
+Solver metrics at iteration 51 (train): 
+train/decisions: 9021.05
+train/conflicts: 7853.85
+train/propagations: 292111.83
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.87 seconds)
+ ----------------------- GRPO Iteration 52 ----------------------- 
+Solved 1200 formulas in 26.55 seconds
+Solver metrics at iteration 52 (train): 
+train/decisions: 9086.75
+train/conflicts: 7918.27
+train/propagations: 293358.61
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 53 ----------------------- 
+Solved 1200 formulas in 26.10 seconds
+Solver metrics at iteration 53 (train): 
+train/decisions: 8945.02
+train/conflicts: 7805.18
+train/propagations: 289496.07
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 54 ----------------------- 
+Solved 1200 formulas in 33.37 seconds
+Solver metrics at iteration 54 (train): 
+train/decisions: 11458.55
+train/conflicts: 9991.26
+train/propagations: 370725.50
+train/restarts: 1.00
+train/CPU time: 0.11
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 55 ----------------------- 
+Solved 200 formulas in 4.23 seconds
+Solver metrics at iteration 55 (val): 
+val/decisions: 8737.70
+val/conflicts: 7615.23
+val/propagations: 282297.42
+val/restarts: 1.00
+val/CPU time: 0.08
+Saving new best checkpoint
+Solved 1200 formulas in 31.50 seconds
+Solver metrics at iteration 55 (train): 
+train/decisions: 10749.59
+train/conflicts: 9395.35
+train/propagations: 347326.24
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 56 ----------------------- 
+Solved 1200 formulas in 27.66 seconds
+Solver metrics at iteration 56 (train): 
+train/decisions: 9222.07
+train/conflicts: 8033.07
+train/propagations: 298511.10
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 57 ----------------------- 
+Solved 1200 formulas in 24.34 seconds
+Solver metrics at iteration 57 (train): 
+train/decisions: 8240.04
+train/conflicts: 7184.30
+train/propagations: 262976.09
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 58 ----------------------- 
+Solved 1200 formulas in 30.50 seconds
+Solver metrics at iteration 58 (train): 
+train/decisions: 10151.33
+train/conflicts: 8845.10
+train/propagations: 327070.10
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 59 ----------------------- 
+Solved 1200 formulas in 26.11 seconds
+Solver metrics at iteration 59 (train): 
+train/decisions: 9226.99
+train/conflicts: 8028.54
+train/propagations: 299401.48
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 60 ----------------------- 
+Solved 200 formulas in 4.44 seconds
+Solver metrics at iteration 60 (val): 
+val/decisions: 8747.05
+val/conflicts: 7615.73
+val/propagations: 281877.38
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 22.98 seconds
+Solver metrics at iteration 60 (train): 
+train/decisions: 7892.08
+train/conflicts: 6864.94
+train/propagations: 254247.81
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 60
+ ----------------------- GRPO Iteration 61 ----------------------- 
+Solved 1200 formulas in 23.38 seconds
+Solver metrics at iteration 61 (train): 
+train/decisions: 8265.79
+train/conflicts: 7181.86
+train/propagations: 266820.92
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 62 ----------------------- 
+Solved 1200 formulas in 27.52 seconds
+Solver metrics at iteration 62 (train): 
+train/decisions: 9165.25
+train/conflicts: 7978.53
+train/propagations: 294911.99
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 63 ----------------------- 
+Solved 1200 formulas in 23.87 seconds
+Solver metrics at iteration 63 (train): 
+train/decisions: 8201.73
+train/conflicts: 7133.68
+train/propagations: 263129.60
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 64 ----------------------- 
+Solved 1200 formulas in 23.69 seconds
+Solver metrics at iteration 64 (train): 
+train/decisions: 8134.57
+train/conflicts: 7079.43
+train/propagations: 262410.48
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 65 ----------------------- 
+Solved 200 formulas in 4.46 seconds
+Solver metrics at iteration 65 (val): 
+val/decisions: 9079.61
+val/conflicts: 7904.59
+val/propagations: 292918.46
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 32.58 seconds
+Solver metrics at iteration 65 (train): 
+train/decisions: 10827.54
+train/conflicts: 9444.04
+train/propagations: 347225.98
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 66 ----------------------- 
+Solved 1200 formulas in 25.35 seconds
+Solver metrics at iteration 66 (train): 
+train/decisions: 8344.29
+train/conflicts: 7269.62
+train/propagations: 270607.24
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 67 ----------------------- 
+Solved 1200 formulas in 20.62 seconds
+Solver metrics at iteration 67 (train): 
+train/decisions: 7228.68
+train/conflicts: 6284.69
+train/propagations: 232609.02
+train/restarts: 1.00
+train/CPU time: 0.06
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 68 ----------------------- 
+Solved 1200 formulas in 29.08 seconds
+Solver metrics at iteration 68 (train): 
+train/decisions: 9966.18
+train/conflicts: 8671.46
+train/propagations: 321483.13
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 69 ----------------------- 
+Solved 1200 formulas in 30.14 seconds
+Solver metrics at iteration 69 (train): 
+train/decisions: 10005.18
+train/conflicts: 8712.64
+train/propagations: 323437.34
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 70 ----------------------- 
+Solved 200 formulas in 4.39 seconds
+Solver metrics at iteration 70 (val): 
+val/decisions: 8956.27
+val/conflicts: 7799.55
+val/propagations: 288992.21
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 25.45 seconds
+Solver metrics at iteration 70 (train): 
+train/decisions: 8643.10
+train/conflicts: 7517.49
+train/propagations: 278237.25
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 70
+ ----------------------- GRPO Iteration 71 ----------------------- 
+Solved 1200 formulas in 25.09 seconds
+Solver metrics at iteration 71 (train): 
+train/decisions: 8824.77
+train/conflicts: 7709.11
+train/propagations: 286260.40
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 72 ----------------------- 
+Solved 1200 formulas in 26.76 seconds
+Solver metrics at iteration 72 (train): 
+train/decisions: 9225.99
+train/conflicts: 8043.61
+train/propagations: 299475.98
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 73 ----------------------- 
+Solved 1200 formulas in 26.77 seconds
+Solver metrics at iteration 73 (train): 
+train/decisions: 9155.43
+train/conflicts: 7978.22
+train/propagations: 296176.51
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 74 ----------------------- 
+Solved 1200 formulas in 28.65 seconds
+Solver metrics at iteration 74 (train): 
+train/decisions: 9764.92
+train/conflicts: 8495.36
+train/propagations: 316246.17
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 75 ----------------------- 
+Solved 200 formulas in 4.39 seconds
+Solver metrics at iteration 75 (val): 
+val/decisions: 8972.60
+val/conflicts: 7808.01
+val/propagations: 289757.91
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 24.26 seconds
+Solver metrics at iteration 75 (train): 
+train/decisions: 8285.51
+train/conflicts: 7202.09
+train/propagations: 267681.56
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 76 ----------------------- 
+Solved 1200 formulas in 27.33 seconds
+Solver metrics at iteration 76 (train): 
+train/decisions: 9482.39
+train/conflicts: 8263.63
+train/propagations: 306229.91
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 77 ----------------------- 
+Solved 1200 formulas in 32.48 seconds
+Solver metrics at iteration 77 (train): 
+train/decisions: 10745.55
+train/conflicts: 9346.07
+train/propagations: 345862.94
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 78 ----------------------- 
+Solved 1200 formulas in 26.06 seconds
+Solver metrics at iteration 78 (train): 
+train/decisions: 9188.73
+train/conflicts: 7997.56
+train/propagations: 296344.67
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 79 ----------------------- 
+Solved 1200 formulas in 26.71 seconds
+Solver metrics at iteration 79 (train): 
+train/decisions: 9220.40
+train/conflicts: 8017.44
+train/propagations: 297886.87
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 80 ----------------------- 
+Solved 200 formulas in 4.38 seconds
+Solver metrics at iteration 80 (val): 
+val/decisions: 8929.26
+val/conflicts: 7778.27
+val/propagations: 288244.33
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 29.58 seconds
+Solver metrics at iteration 80 (train): 
+train/decisions: 10125.88
+train/conflicts: 8816.87
+train/propagations: 326364.51
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (7.09 seconds)
+Saving checkpoint at iteration 80
+ ----------------------- GRPO Iteration 81 ----------------------- 
+Solved 1200 formulas in 25.57 seconds
+Solver metrics at iteration 81 (train): 
+train/decisions: 7354.28
+train/conflicts: 6388.63
+train/propagations: 237900.02
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (7.13 seconds)
+ ----------------------- GRPO Iteration 82 ----------------------- 
+Solved 1200 formulas in 32.39 seconds
+Solver metrics at iteration 82 (train): 
+train/decisions: 9293.62
+train/conflicts: 8091.21
+train/propagations: 300829.63
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 83 ----------------------- 
+Solved 1200 formulas in 28.17 seconds
+Solver metrics at iteration 83 (train): 
+train/decisions: 9419.41
+train/conflicts: 8208.10
+train/propagations: 303448.06
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 84 ----------------------- 
+Solved 1200 formulas in 25.90 seconds
+Solver metrics at iteration 84 (train): 
+train/decisions: 8887.61
+train/conflicts: 7723.64
+train/propagations: 286307.95
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 85 ----------------------- 
+Solved 200 formulas in 4.40 seconds
+Solver metrics at iteration 85 (val): 
+val/decisions: 8914.75
+val/conflicts: 7772.39
+val/propagations: 288366.04
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 24.05 seconds
+Solver metrics at iteration 85 (train): 
+train/decisions: 8248.87
+train/conflicts: 7184.86
+train/propagations: 268391.60
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.87 seconds)
+ ----------------------- GRPO Iteration 86 ----------------------- 
+Solved 1200 formulas in 26.80 seconds
+Solver metrics at iteration 86 (train): 
+train/decisions: 9189.84
+train/conflicts: 7992.60
+train/propagations: 298554.97
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 87 ----------------------- 
+Solved 1200 formulas in 28.04 seconds
+Solver metrics at iteration 87 (train): 
+train/decisions: 9419.41
+train/conflicts: 8200.95
+train/propagations: 305691.34
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.87 seconds)
+ ----------------------- GRPO Iteration 88 ----------------------- 
+Solved 1200 formulas in 22.92 seconds
+Solver metrics at iteration 88 (train): 
+train/decisions: 8145.18
+train/conflicts: 7087.23
+train/propagations: 262545.62
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.95 seconds)
+ ----------------------- GRPO Iteration 89 ----------------------- 
+Solved 1200 formulas in 24.56 seconds
+Solver metrics at iteration 89 (train): 
+train/decisions: 8398.85
+train/conflicts: 7325.28
+train/propagations: 273894.27
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 90 ----------------------- 
+Solved 200 formulas in 4.56 seconds
+Solver metrics at iteration 90 (val): 
+val/decisions: 8935.25
+val/conflicts: 7790.48
+val/propagations: 289518.46
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 30.97 seconds
+Solver metrics at iteration 90 (train): 
+train/decisions: 10263.25
+train/conflicts: 8967.04
+train/propagations: 332764.43
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.88 seconds)
+Saving checkpoint at iteration 90
+ ----------------------- GRPO Iteration 91 ----------------------- 
+Solved 1200 formulas in 27.59 seconds
+Solver metrics at iteration 91 (train): 
+train/decisions: 9262.25
+train/conflicts: 8083.71
+train/propagations: 300369.87
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 92 ----------------------- 
+Solved 1200 formulas in 27.25 seconds
+Solver metrics at iteration 92 (train): 
+train/decisions: 9352.02
+train/conflicts: 8150.86
+train/propagations: 302079.51
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 93 ----------------------- 
+Solved 1200 formulas in 24.80 seconds
+Solver metrics at iteration 93 (train): 
+train/decisions: 8352.18
+train/conflicts: 7298.63
+train/propagations: 270174.39
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 94 ----------------------- 
+Solved 1200 formulas in 24.06 seconds
+Solver metrics at iteration 94 (train): 
+train/decisions: 8464.90
+train/conflicts: 7376.24
+train/propagations: 275160.17
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 95 ----------------------- 
+Solved 200 formulas in 4.33 seconds
+Solver metrics at iteration 95 (val): 
+val/decisions: 8883.85
+val/conflicts: 7765.60
+val/propagations: 288565.89
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 22.07 seconds
+Solver metrics at iteration 95 (train): 
+train/decisions: 7843.73
+train/conflicts: 6857.23
+train/propagations: 254306.82
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 96 ----------------------- 
+Solved 1200 formulas in 28.45 seconds
+Solver metrics at iteration 96 (train): 
+train/decisions: 9679.64
+train/conflicts: 8471.06
+train/propagations: 314872.85
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.93 seconds)
+ ----------------------- GRPO Iteration 97 ----------------------- 
+Solved 1200 formulas in 26.71 seconds
+Solver metrics at iteration 97 (train): 
+train/decisions: 9397.40
+train/conflicts: 8202.34
+train/propagations: 303982.93
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 98 ----------------------- 
+Solved 1200 formulas in 22.10 seconds
+Solver metrics at iteration 98 (train): 
+train/decisions: 7652.68
+train/conflicts: 6666.30
+train/propagations: 248170.22
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.93 seconds)
+ ----------------------- GRPO Iteration 99 ----------------------- 
+Solved 1200 formulas in 25.57 seconds
+Solver metrics at iteration 99 (train): 
+train/decisions: 8794.87
+train/conflicts: 7668.96
+train/propagations: 285586.28
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 100 ----------------------- 
+Solved 200 formulas in 4.62 seconds
+Solver metrics at iteration 100 (val): 
+val/decisions: 8806.17
+val/conflicts: 7695.89
+val/propagations: 285787.72
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 23.70 seconds
+Solver metrics at iteration 100 (train): 
+train/decisions: 8286.86
+train/conflicts: 7235.72
+train/propagations: 270230.42
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+Saving checkpoint at iteration 100
+ ----------------------- GRPO Iteration 101 ----------------------- 
+Solved 1200 formulas in 27.56 seconds
+Solver metrics at iteration 101 (train): 
+train/decisions: 9491.57
+train/conflicts: 8279.79
+train/propagations: 308873.02
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 102 ----------------------- 
+Solved 1200 formulas in 20.86 seconds
+Solver metrics at iteration 102 (train): 
+train/decisions: 7303.90
+train/conflicts: 6365.43
+train/propagations: 236965.47
+train/restarts: 1.00
+train/CPU time: 0.06
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 103 ----------------------- 
+Solved 1200 formulas in 23.40 seconds
+Solver metrics at iteration 103 (train): 
+train/decisions: 8064.28
+train/conflicts: 7028.97
+train/propagations: 262784.24
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 104 ----------------------- 
+Solved 1200 formulas in 29.24 seconds
+Solver metrics at iteration 104 (train): 
+train/decisions: 9962.76
+train/conflicts: 8700.26
+train/propagations: 324745.94
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.93 seconds)
+ ----------------------- GRPO Iteration 105 ----------------------- 
+Solved 200 formulas in 4.51 seconds
+Solver metrics at iteration 105 (val): 
+val/decisions: 9098.67
+val/conflicts: 7946.18
+val/propagations: 295132.73
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 32.98 seconds
+Solver metrics at iteration 105 (train): 
+train/decisions: 10925.78
+train/conflicts: 9549.73
+train/propagations: 354819.22
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 106 ----------------------- 
+Solved 1200 formulas in 21.28 seconds
+Solver metrics at iteration 106 (train): 
+train/decisions: 7577.48
+train/conflicts: 6603.26
+train/propagations: 243705.08
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 107 ----------------------- 
+Solved 1200 formulas in 27.57 seconds
+Solver metrics at iteration 107 (train): 
+train/decisions: 9362.84
+train/conflicts: 8179.44
+train/propagations: 302379.25
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 108 ----------------------- 
+Solved 1200 formulas in 24.15 seconds
+Solver metrics at iteration 108 (train): 
+train/decisions: 8252.91
+train/conflicts: 7193.46
+train/propagations: 266938.04
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 109 ----------------------- 
+Solved 1200 formulas in 31.01 seconds
+Solver metrics at iteration 109 (train): 
+train/decisions: 9987.03
+train/conflicts: 8735.24
+train/propagations: 326891.58
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.92 seconds)
+ ----------------------- GRPO Iteration 110 ----------------------- 
+Solved 200 formulas in 4.36 seconds
+Solver metrics at iteration 110 (val): 
+val/decisions: 8942.47
+val/conflicts: 7811.98
+val/propagations: 290574.62
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 21.66 seconds
+Solver metrics at iteration 110 (train): 
+train/decisions: 7469.06
+train/conflicts: 6500.89
+train/propagations: 243300.92
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.86 seconds)
+Saving checkpoint at iteration 110
+ ----------------------- GRPO Iteration 111 ----------------------- 
+Solved 1200 formulas in 26.27 seconds
+Solver metrics at iteration 111 (train): 
+train/decisions: 9040.36
+train/conflicts: 7883.28
+train/propagations: 293827.43
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 112 ----------------------- 
+Solved 1200 formulas in 27.06 seconds
+Solver metrics at iteration 112 (train): 
+train/decisions: 9026.38
+train/conflicts: 7888.43
+train/propagations: 293361.30
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 113 ----------------------- 
+Solved 1200 formulas in 26.88 seconds
+Solver metrics at iteration 113 (train): 
+train/decisions: 9144.78
+train/conflicts: 7991.75
+train/propagations: 296513.46
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 114 ----------------------- 
+Solved 1200 formulas in 30.93 seconds
+Solver metrics at iteration 114 (train): 
+train/decisions: 10479.76
+train/conflicts: 9159.46
+train/propagations: 339324.45
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 115 ----------------------- 
+Solved 200 formulas in 4.51 seconds
+Solver metrics at iteration 115 (val): 
+val/decisions: 8868.50
+val/conflicts: 7746.40
+val/propagations: 287659.16
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 28.53 seconds
+Solver metrics at iteration 115 (train): 
+train/decisions: 9632.61
+train/conflicts: 8400.96
+train/propagations: 314496.50
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 116 ----------------------- 
+Solved 1200 formulas in 24.99 seconds
+Solver metrics at iteration 116 (train): 
+train/decisions: 8605.33
+train/conflicts: 7499.86
+train/propagations: 276907.48
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 117 ----------------------- 
+Solved 1200 formulas in 28.18 seconds
+Solver metrics at iteration 117 (train): 
+train/decisions: 9763.96
+train/conflicts: 8536.16
+train/propagations: 315278.23
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 118 ----------------------- 
+Solved 1200 formulas in 26.02 seconds
+Solver metrics at iteration 118 (train): 
+train/decisions: 8937.86
+train/conflicts: 7790.41
+train/propagations: 288973.59
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 119 ----------------------- 
+Solved 1200 formulas in 25.48 seconds
+Solver metrics at iteration 119 (train): 
+train/decisions: 8626.41
+train/conflicts: 7516.11
+train/propagations: 279333.88
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 120 ----------------------- 
+Solved 200 formulas in 4.30 seconds
+Solver metrics at iteration 120 (val): 
+val/decisions: 8855.49
+val/conflicts: 7716.91
+val/propagations: 286468.00
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 30.18 seconds
+Solver metrics at iteration 120 (train): 
+train/decisions: 10356.31
+train/conflicts: 9020.64
+train/propagations: 333251.57
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.91 seconds)
+Saving checkpoint at iteration 120
+ ----------------------- GRPO Iteration 121 ----------------------- 
+Solved 1200 formulas in 25.57 seconds
+Solver metrics at iteration 121 (train): 
+train/decisions: 8557.42
+train/conflicts: 7460.60
+train/propagations: 278005.97
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.87 seconds)
+ ----------------------- GRPO Iteration 122 ----------------------- 
+Solved 1200 formulas in 24.18 seconds
+Solver metrics at iteration 122 (train): 
+train/decisions: 8204.83
+train/conflicts: 7136.16
+train/propagations: 265003.95
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 123 ----------------------- 
+Solved 1200 formulas in 26.69 seconds
+Solver metrics at iteration 123 (train): 
+train/decisions: 9031.60
+train/conflicts: 7872.30
+train/propagations: 293152.82
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 124 ----------------------- 
+Solved 1200 formulas in 24.92 seconds
+Solver metrics at iteration 124 (train): 
+train/decisions: 8478.66
+train/conflicts: 7372.57
+train/propagations: 272580.93
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.93 seconds)
+ ----------------------- GRPO Iteration 125 ----------------------- 
+Solved 200 formulas in 4.33 seconds
+Solver metrics at iteration 125 (val): 
+val/decisions: 8767.53
+val/conflicts: 7632.26
+val/propagations: 282869.74
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 25.89 seconds
+Solver metrics at iteration 125 (train): 
+train/decisions: 8944.29
+train/conflicts: 7766.64
+train/propagations: 289317.74
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 126 ----------------------- 
+Solved 1200 formulas in 24.93 seconds
+Solver metrics at iteration 126 (train): 
+train/decisions: 8517.68
+train/conflicts: 7408.23
+train/propagations: 274448.30
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 127 ----------------------- 
+Solved 1200 formulas in 24.97 seconds
+Solver metrics at iteration 127 (train): 
+train/decisions: 8713.48
+train/conflicts: 7589.79
+train/propagations: 282659.49
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 128 ----------------------- 
+Solved 1200 formulas in 24.41 seconds
+Solver metrics at iteration 128 (train): 
+train/decisions: 8335.13
+train/conflicts: 7257.92
+train/propagations: 269668.00
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 129 ----------------------- 
+Solved 1200 formulas in 23.38 seconds
+Solver metrics at iteration 129 (train): 
+train/decisions: 8106.45
+train/conflicts: 7045.13
+train/propagations: 261816.64
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 130 ----------------------- 
+Solved 200 formulas in 4.46 seconds
+Solver metrics at iteration 130 (val): 
+val/decisions: 8868.66
+val/conflicts: 7718.82
+val/propagations: 286473.69
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 21.53 seconds
+Solver metrics at iteration 130 (train): 
+train/decisions: 7440.57
+train/conflicts: 6448.22
+train/propagations: 240495.03
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.93 seconds)
+Saving checkpoint at iteration 130
+ ----------------------- GRPO Iteration 131 ----------------------- 
+Solved 1200 formulas in 23.10 seconds
+Solver metrics at iteration 131 (train): 
+train/decisions: 7763.14
+train/conflicts: 6734.85
+train/propagations: 249191.71
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 132 ----------------------- 
+Solved 1200 formulas in 32.34 seconds
+Solver metrics at iteration 132 (train): 
+train/decisions: 10540.24
+train/conflicts: 9159.28
+train/propagations: 340446.28
+train/restarts: 1.00
+train/CPU time: 0.10
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 133 ----------------------- 
+Solved 1200 formulas in 23.64 seconds
+Solver metrics at iteration 133 (train): 
+train/decisions: 8346.86
+train/conflicts: 7267.04
+train/propagations: 270493.45
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 134 ----------------------- 
+Solved 1200 formulas in 25.55 seconds
+Solver metrics at iteration 134 (train): 
+train/decisions: 8395.12
+train/conflicts: 7305.54
+train/propagations: 271025.29
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 135 ----------------------- 
+Solved 200 formulas in 4.34 seconds
+Solver metrics at iteration 135 (val): 
+val/decisions: 8806.98
+val/conflicts: 7671.48
+val/propagations: 284591.62
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 28.75 seconds
+Solver metrics at iteration 135 (train): 
+train/decisions: 9827.82
+train/conflicts: 8562.10
+train/propagations: 315165.06
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 136 ----------------------- 
+Solved 1200 formulas in 26.16 seconds
+Solver metrics at iteration 136 (train): 
+train/decisions: 8987.15
+train/conflicts: 7825.98
+train/propagations: 287585.06
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 137 ----------------------- 
+Solved 1200 formulas in 25.25 seconds
+Solver metrics at iteration 137 (train): 
+train/decisions: 8862.51
+train/conflicts: 7716.17
+train/propagations: 286453.37
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 138 ----------------------- 
+Solved 1200 formulas in 21.78 seconds
+Solver metrics at iteration 138 (train): 
+train/decisions: 7723.86
+train/conflicts: 6726.39
+train/propagations: 249685.37
+train/restarts: 1.00
+train/CPU time: 0.07wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 149-150, summary, console lines 1581-1588
+wandb: 
+wandb: Run history:
+wandb:        global_step ▁▁▁▁▁▂▂▂▂▃▃▃▃▃▃▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇▇███
+wandb:          iteration ▁▁▁▁▂▂▂▂▃▃▃▄▄▄▄▄▅▅▅▅▅▅▆▆▆▇▇▇▇▇▇▇▇▇▇▇▇███
+wandb:     train/CPU time ▅█▂▆▅▇▆▆▆▄▆▅▆▆▄▅▅▇▃▇▃█▄▆▅▄▅█▂▃▄▅▄▅▄▂▁▁▄▄
+wandb:            train/L ▆▅▇▁▇▆▄▇█▄▆▆▆▂▇▆█▆▇▅█▂▅▆▆▄▂▆▄▂▅▄▆▇█▆▇▄▄▇
+wandb:    train/conflicts ▆▄▅▂▆▅▅▅▅▅▃▃▅▄█▃▃▄▃▁▄▃▄▅▅▃▆▂▁▄▃▃▃▃▃▂▁▅▄▄
+wandb:    train/decisions ▄▇▄▄▃▃▄▇▅▂▅▅▄▃▄▅▄█▄▂▇▆▃▄▆▄▃▂▆▂▅▁▃▁▄▃▅▃▄▃
+wandb:      train/entropy ▂▁▃▂▂▃▃▃▃▄▄▄▄▄▅▅▅▅▅▆▆▇▇▆▇▇▇██▇▆▆▆▆▇▆▇▆▆▇
+wandb:       train/kl_div ▁▁▂▃▂▂▂▂▁▁▃▁▁▂▂▃▂▂▂▂▂▂▃▃▁█▃▃▂▃▂▂▂▂▂▂▆▂▃▁
+wandb:           train/lr ▁███████████████████████████████████████
+wandb: train/propagations ▇▄▂▅▅▅▄▇▅▅▂▁▇▅▄█▇▄▂▃▄▄▇▄▄▂▄▁▃▅▇▁▂▃▃▂▁▃▂▃
+wandb:                 +6 ...
+wandb: 
+wandb: Run summary:
+wandb:        global_step 4470
+wandb:          iteration 149
+wandb:     train/CPU time 0.08106
+wandb:            train/L -0.08699
+wandb:    train/conflicts 7883.00917
+wandb:    train/decisions 9035.645
+wandb:      train/entropy -7.85051
+wandb:       train/kl_div 0.31414
+wandb:           train/lr 5e-05
+wandb: train/propagations 291672.65333
+wandb:                 +6 ...
+wandb: 
+wandb: 🚀 View run GNN_Glucose_3SAT_red2 at: https://forge.coreweave.com/wandb/henrytl216-unb/RLAF/runs/vnxtsc7t
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/henrytl216-unb/RLAF
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261203_174853-vnxtsc7t/logs
+
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 139 ----------------------- 
+Solved 1200 formulas in 25.36 seconds
+Solver metrics at iteration 139 (train): 
+train/decisions: 8800.48
+train/conflicts: 7661.56
+train/propagations: 283500.86
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 140 ----------------------- 
+Solved 200 formulas in 4.29 seconds
+Solver metrics at iteration 140 (val): 
+val/decisions: 8806.03
+val/conflicts: 7669.70
+val/propagations: 284449.80
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 22.38 seconds
+Solver metrics at iteration 140 (train): 
+train/decisions: 7764.47
+train/conflicts: 6762.69
+train/propagations: 249890.57
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.85 seconds)
+Saving checkpoint at iteration 140
+ ----------------------- GRPO Iteration 141 ----------------------- 
+Solved 1200 formulas in 29.19 seconds
+Solver metrics at iteration 141 (train): 
+train/decisions: 10010.01
+train/conflicts: 8721.96
+train/propagations: 324126.26
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 142 ----------------------- 
+Solved 1200 formulas in 25.95 seconds
+Solver metrics at iteration 142 (train): 
+train/decisions: 8980.55
+train/conflicts: 7823.92
+train/propagations: 290584.90
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 143 ----------------------- 
+Solved 1200 formulas in 19.92 seconds
+Solver metrics at iteration 143 (train): 
+train/decisions: 7131.97
+train/conflicts: 6206.80
+train/propagations: 229977.18
+train/restarts: 1.00
+train/CPU time: 0.06
+Optimized model for 30 steps (6.89 seconds)
+ ----------------------- GRPO Iteration 144 ----------------------- 
+Solved 1200 formulas in 20.10 seconds
+Solver metrics at iteration 144 (train): 
+train/decisions: 7004.74
+train/conflicts: 6075.03
+train/propagations: 226535.29
+train/restarts: 1.00
+train/CPU time: 0.06
+Optimized model for 30 steps (6.86 seconds)
+ ----------------------- GRPO Iteration 145 ----------------------- 
+Solved 200 formulas in 4.27 seconds
+Solver metrics at iteration 145 (val): 
+val/decisions: 8793.94
+val/conflicts: 7666.54
+val/propagations: 284387.74
+val/restarts: 1.00
+val/CPU time: 0.08
+Solved 1200 formulas in 28.68 seconds
+Solver metrics at iteration 145 (train): 
+train/decisions: 9599.01
+train/conflicts: 8359.88
+train/propagations: 309221.02
+train/restarts: 1.00
+train/CPU time: 0.09
+Optimized model for 30 steps (6.90 seconds)
+ ----------------------- GRPO Iteration 146 ----------------------- 
+Solved 1200 formulas in 24.66 seconds
+Solver metrics at iteration 146 (train): 
+train/decisions: 8669.39
+train/conflicts: 7553.73
+train/propagations: 281140.92
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 147 ----------------------- 
+Solved 1200 formulas in 23.04 seconds
+Solver metrics at iteration 147 (train): 
+train/decisions: 8175.47
+train/conflicts: 7125.64
+train/propagations: 265652.01
+train/restarts: 1.00
+train/CPU time: 0.07
+Optimized model for 30 steps (6.88 seconds)
+ ----------------------- GRPO Iteration 148 ----------------------- 
+Solved 1200 formulas in 25.31 seconds
+Solver metrics at iteration 148 (train): 
+train/decisions: 8841.13
+train/conflicts: 7694.50
+train/propagations: 284366.05
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.85 seconds)
+ ----------------------- GRPO Iteration 149 ----------------------- 
+Solved 1200 formulas in 25.93 seconds
+Solver metrics at iteration 149 (train): 
+train/decisions: 9035.65
+train/conflicts: 7883.01
+train/propagations: 291672.65
+train/restarts: 1.00
+train/CPU time: 0.08
+Optimized model for 30 steps (6.89 seconds)
+Exception ignored in: <function ResourceTracker.__del__ at 0x7e755ea549a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x7d266fffc9a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x70ce3ba2c9a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x78d6f576c9a0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x710f7725c9a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x70c6995a49a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x746d8ac1c9a0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x78f549c189a0>
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Traceback (most recent call last):
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/home/henrique/miniconda3/envs/rlaf/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes

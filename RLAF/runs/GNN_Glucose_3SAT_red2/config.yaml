@@ -1,0 +1,46 @@
+method: grpo
+model_name: GNN_Glucose_3SAT_red2
+model_dir: runs/GNN_Glucose_3SAT_red2
+from_checkpoint: runs/GNN_Glucose_3SAT_red/best.pt
+val_interval: 5
+ckpt_interval: 10
+training:
+  iterations: 150
+  cnf_per_iter: 60
+  steps_per_iter: 30
+  clip_ratio: 0.2
+  beta: 1.0
+  kl_penalty: 0.1
+  target_stat: decisions
+  num_samples: 20
+  use_amp: false
+dataset:
+  train_path: data/training/3sat/*/*.cnf
+  val_path: data/validation/3sat/*/*.cnf
+solver:
+  solver: glucose
+  num_workers: 8
+  params:
+    cpu-lim: 60
+    rnd-freq: 0.0
+    K: 0.1
+model:
+  channels: 256
+  num_layers: 10
+  aggr:
+  - mean
+  feature_encoder: mlp
+  dropout: 0.0
+scale_sigma: 0.1
+loader:
+  batch_size: 20
+  num_workers: 0
+optim:
+  lr: 5.0e-05
+  weight_decay: 0.0
+wandb:
+  project: RLAF
+  name: GNN_Glucose_3SAT_red2
+work_dir: /home/henrique/Documents/RLAF-main/RLAF-main
+data_dir: data
+seed: 1
